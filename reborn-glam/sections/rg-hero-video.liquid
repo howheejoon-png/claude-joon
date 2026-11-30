@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="l-hero" aria-label="{{ shop.name }}">
+  {%- if s.video != blank -%}
+    {{ s.video | video_tag: autoplay: true, muted: true, loop: true, image_size: '1440x' }}
+  {%- else -%}
+    {%- if s.video_url != blank -%}
+      <video autoplay muted loop playsinline{% if s.poster != blank %} poster="{{ s.poster | image_url: width: 1440 }}"{% else %} poster="{{ 'home-hero.jpg' | asset_url }}"{% endif %}>
+        <source src="{{ s.video_url }}" type="video/mp4">
+      </video>
+    {%- else -%}
+      {% render 'rg-image', image: s.poster, fallback: 'home-hero.jpg', alt: '', width: 1440, height: 805, loading: 'eager' %}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if s.show_play -%}<button class="l-hero__play" type="button" aria-label="Play with sound" data-hero-toggle></button>{%- endif -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Hero video (landing)",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Video", "info": "Upload home-hero.mp4 here. Plays muted on a loop." },
+    { "type": "url", "id": "video_url", "label": "Or video file URL (MP4)", "info": "Used only when no video is selected above." },
+    { "type": "image_picker", "id": "poster", "label": "Poster / fallback image" },
+    { "type": "checkbox", "id": "show_play", "label": "Show sound toggle button", "default": true }
+  ],
+  "presets": [{ "name": "Hero video (landing)" }]
+}
+{% endschema %}

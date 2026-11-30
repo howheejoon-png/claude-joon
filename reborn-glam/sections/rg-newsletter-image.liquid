@@ -1,0 +1,31 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="tell" aria-labelledby="tell-{{ section.id }}">
+  <div class="tell__media cover">{% render 'rg-image', image: s.image, fallback: 'newsletter-bracelet.jpg', alt: '', width: 471, height: 538, sizes: '471px' %}</div>
+  <div class="tell__copy">
+    <h2 class="display tell__title" id="tell-{{ section.id }}">{{ s.title | newline_to_br | replace: '<br />', ' <br />' }}</h2>
+    <p class="tell__text">{{ s.text | newline_to_br | replace: '<br />', ' <br />' }}</p>
+    {%- assign nl_id = 'rg-newsletter-' | append: section.id -%}
+    {%- form 'customer', class: 'newsletter-form', id: nl_id -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="rg-nl-{{ section.id }}">Email</label>
+      <input id="rg-nl-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ s.placeholder }}" autocomplete="email" required>
+      <button type="submit">{{ s.button }}</button>
+      {%- if form.posted_successfully? -%}<p class="form__message" style="width:100%">Thanks for subscribing.</p>{%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Newsletter with photo",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (471×538)" },
+    { "type": "textarea", "id": "title", "label": "Title", "default": "We have something\nto tell you" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Don’t miss out and be the first to know about new arrivals\nand the latest news from Reborn Glam." },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Email" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Sign Up" }
+  ],
+  "presets": [{ "name": "Newsletter with photo" }]
+}
+{% endschema %}

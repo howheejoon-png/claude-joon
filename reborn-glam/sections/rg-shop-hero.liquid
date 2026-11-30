@@ -1,0 +1,28 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="hero cover{% if s.title == blank %} hero--plain{% endif %}" aria-label="{{ s.title | default: 'Shop' | strip_html }}">
+  <picture>
+    {%- if s.image_mobile != blank -%}<source media="(max-width: 600px)" srcset="{{ s.image_mobile | image_url: width: 900 }}">{%- elsif s.image == blank -%}<source media="(max-width: 600px)" srcset="{{ 'hero-star-wars-mobile.jpg' | asset_url }}">{%- endif -%}
+    {% render 'rg-image', image: s.image, fallback: 'hero-star-wars.jpg', alt: '', width: 1440, height: 816, loading: 'eager' %}
+  </picture>
+  {%- if s.title != blank or s.link_label != blank -%}
+  <div class="hero__copy">
+    {%- if s.title != blank -%}<h1 class="display hero__title">{{ s.title }}</h1>{%- endif -%}
+    {%- if s.link_label != blank -%}<a class="link-chevron hero__link" href="{{ s.link }}">{{ s.link_label }} <span data-icon="chevronRight"></span></a>{%- endif -%}
+  </div>
+  {%- endif -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Shop hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (2880×1632)", "info": "Leave empty to use the bundled Alexandre Christie × Star Wars banner." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Phone photo (optional, portrait ~900×1060)" },
+    { "type": "text", "id": "title", "label": "Title (leave empty when the photo carries its own text)" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Shop hero" }]
+}
+{% endschema %}

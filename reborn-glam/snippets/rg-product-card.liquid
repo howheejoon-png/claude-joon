@@ -1,0 +1,30 @@
+{% comment %} Product card in the shop design. size: 'sm' (home slider) | 'lg' (collection grid). {% endcomment %}
+{%- liquid
+  assign sz = size | default: 'lg'
+  assign img2 = card_product.media[1]
+  assign subtitle = card_product.metafields.custom.subtitle.value
+  if subtitle == blank
+    assign sku = card_product.selected_or_first_available_variant.sku | default: '' | remove_first: 'ACF'
+    if card_product.vendor != blank and sku != blank
+      assign subtitle = card_product.vendor | append: ' · ' | append: sku
+    else
+      assign subtitle = card_product.type
+    endif
+  endif
+-%}
+<article class="product-card product-card--{{ sz }}">
+  <a href="{{ card_product.url }}">
+    <div class="product-card__media">
+      {%- if card_product.tags contains 'must-have' -%}<span class="badge{% if sz == 'lg' %} badge--lg{% endif %}">Must-Have</span>{%- endif -%}
+      {%- if card_product.featured_media != blank -%}
+        {{ card_product.featured_media | image_url: width: 900 | image_tag: alt: card_product.featured_media.alt | default: card_product.title, loading: 'lazy', sizes: '450px' }}
+        {%- if img2 != blank -%}{{ img2 | image_url: width: 900 | image_tag: class: 'is-hover', alt: '', loading: 'lazy', sizes: '450px' }}{%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <h3 class="product-card__name">{{ card_product.title }}</h3>
+    <p class="product-card__desc">{{ subtitle }}</p>
+    <p class="product-card__price">{{ card_product.price | money }}</p>
+  </a>
+</article>

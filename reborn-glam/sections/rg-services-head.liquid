@@ -1,0 +1,17 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="s-head">
+  <h1 class="corp-title">{{ s.title }}</h1>
+  <p class="s-head__intro">{{ s.text | newline_to_br | replace: '<br />', ' <br />' }}</p>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Services heading",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Services" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Reborn Glam connects brands with two of Singapore’s most trusted\npersonalities, building purposeful partnerships grounded in shared belief." }
+  ],
+  "presets": [{ "name": "Services heading" }]
+}
+{% endschema %}

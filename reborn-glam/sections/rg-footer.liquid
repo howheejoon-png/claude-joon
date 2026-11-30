@@ -1,0 +1,121 @@
+{%- liquid
+  assign look = 'corp'
+  if template.name == 'product' or template.name == 'collection' or template.name == 'list-collections' or template.name == 'cart' or template.name == 'search' or template.directory == 'customers' or template.suffix == 'shop' or template.name == 'gift_card'
+    assign look = 'shop'
+  endif
+  assign corp_menu = linklists[section.settings.menu]
+  assign menu_a = linklists[section.settings.shop_menu_a]
+  assign menu_b = linklists[section.settings.shop_menu_b]
+-%}
+
+<div class="rg">
+{%- if look == 'shop' and section.settings.shop_footer == 'shop' -%}
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="{{ section.settings.shop_home_link | default: routes.root_url }}" aria-label="{{ shop.name }}">
+        {%- if section.settings.shop_logo != blank -%}
+          {{ section.settings.shop_logo | image_url: width: 340 | image_tag: class: 'footer-logo', alt: shop.name, width: 170, height: 172 }}
+        {%- else -%}
+          <img class="footer-logo" src="{{ 'logo-footer.svg' | asset_url }}" alt="{{ shop.name }}" width="170" height="172">
+        {%- endif -%}
+      </a>
+      <ul class="footer-menu">
+        {%- for link in menu_a.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}{% if link.links.size > 0 %} <span data-icon="chevronDownSm"></span>{% endif %}</a></li>
+        {%- endfor -%}
+      </ul>
+      <ul class="footer-menu">
+        {%- for link in menu_b.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+      <div class="footer-news">
+        <p class="footer-news__title">{{ section.settings.newsletter_title }}</p>
+        <p class="footer-news__copy">{{ section.settings.newsletter_text }}</p>
+        {%- form 'customer', class: 'footer-form', id: 'rg-footer-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="visually-hidden" for="rg-footer-email">Email</label>
+          <input id="rg-footer-email" type="email" name="contact[email]" placeholder="{{ section.settings.newsletter_placeholder }}" autocomplete="email" required>
+          <button type="submit">{{ section.settings.newsletter_button }}</button>
+          {%- if form.posted_successfully? -%}<p class="form__message" style="grid-column: 1 / -1">Thanks for subscribing.</p>{%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>{{ section.settings.credit }}</div>
+      {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+        {%- form 'localization', id: 'rg-localization', class: 'footer-locale' -%}
+          {%- if localization.available_countries.size > 1 -%}
+            <span class="footer-locale__item"><span class="footer-locale__label">Country / Region</span>
+              <span class="footer-locale__value">
+                <select name="country_code" aria-label="Country / Region" onchange="this.form.submit()">
+                  {%- for country in localization.available_countries -%}
+                    <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }}</option>
+                  {%- endfor -%}
+                </select><span data-icon="updown"></span></span></span>
+          {%- endif -%}
+          {%- if localization.available_languages.size > 1 -%}
+            <span class="footer-locale__item"><span class="footer-locale__label" style="color:#fff">Language</span>
+              <span class="footer-locale__value">
+                <select name="locale_code" aria-label="Language" onchange="this.form.submit()">
+                  {%- for language in localization.available_languages -%}
+                    <option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize }}</option>
+                  {%- endfor -%}
+                </select><span data-icon="updown"></span></span></span>
+          {%- endif -%}
+        {%- endform -%}
+      {%- else -%}
+        <div class="footer-locale">
+          <span class="footer-locale__item"><span class="footer-locale__label">Country / Region</span><span class="footer-locale__value">{{ localization.country.name }} <span data-icon="updown"></span></span></span>
+          <span class="footer-locale__item"><span class="footer-locale__label" style="color:#fff">Language</span><span class="footer-locale__value">{{ localization.language.endonym_name | capitalize }} <span data-icon="updown"></span></span></span>
+        </div>
+      {%- endif -%}
+    </div>
+  </footer>
+{%- else -%}
+  <footer class="corp-footer"><div class="corp-footer__inner">
+    <a class="corp-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 354 | image_tag: alt: shop.name, width: 177, height: 102 }}
+      {%- else -%}
+        <img src="{{ 'logo-footer-white.png' | asset_url }}" alt="{{ shop.name }}" width="177" height="102">
+      {%- endif -%}
+    </a>
+    <nav class="corp-footer__nav" aria-label="Footer">
+      {%- for link in corp_menu.links -%}
+        <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="corp-footer__meta">
+      <p class="corp-footer__contact">{{ section.settings.contact_label }} <a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a></p>
+      <div class="corp-footer__credit">{{ section.settings.credit }}</div>
+    </div>
+  </div></footer>
+{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Footer (Reborn Glam)",
+  "tag": "footer",
+  "class": "rg-footer-section",
+  "settings": [
+    { "type": "select", "id": "shop_footer", "label": "Footer on shop pages", "options": [{ "value": "corp", "label": "Same as the main website" }, { "value": "shop", "label": "Shop footer (menus, newsletter, country)" }], "default": "corp" },
+    { "type": "header", "content": "Corporate footer" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "main-menu" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (white)", "info": "Leave empty to use the bundled white logo." },
+    { "type": "text", "id": "contact_label", "label": "Contact label", "default": "Get in touch" },
+    { "type": "text", "id": "contact_email", "label": "Contact email", "default": "biz@rebornglam.com" },
+    { "type": "richtext", "id": "credit", "label": "Credit line", "default": "<p>Branding by <a href=\"https://abrandaday.com\">ABrandADay</a></p>" },
+    { "type": "header", "content": "Shop footer" },
+    { "type": "image_picker", "id": "shop_logo", "label": "Logo (shop footer)" },
+    { "type": "url", "id": "shop_home_link", "label": "Logo link" },
+    { "type": "link_list", "id": "shop_menu_a", "label": "Menu column 1", "default": "footer" },
+    { "type": "link_list", "id": "shop_menu_b", "label": "Menu column 2", "default": "footer" },
+    { "type": "text", "id": "newsletter_title", "label": "Newsletter title", "default": "Stay Updated" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Sign up for exclusive updates, news, and arrivals announcements." },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Email placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "newsletter_button", "label": "Button label", "default": "Sign Up" }
+  ]
+}
+{% endschema %}

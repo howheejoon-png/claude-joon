@@ -1,0 +1,34 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<div class="c-main">
+  <h1 class="c-title">{{ s.title | newline_to_br | replace: '<br />', ' <br />' }}</h1>
+  {%- form 'contact', id: 'ContactForm', class: 'c-form' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="form__message" tabindex="-1" autofocus>{{ s.success }}</p>
+    {%- elsif form.errors -%}
+      <ul class="form-status-list" role="alert">{%- for field in form.errors -%}<li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+    <label class="visually-hidden" for="ContactForm-name">{{ s.name_placeholder }}</label>
+    <input id="ContactForm-name" type="text" name="contact[name]" placeholder="{{ s.name_placeholder }}" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required>
+    <label class="visually-hidden" for="ContactForm-email">{{ s.contact_placeholder }}</label>
+    <input id="ContactForm-email" type="email" name="contact[email]" placeholder="{{ s.contact_placeholder }}" autocomplete="email" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required>
+    <label class="visually-hidden" for="ContactForm-body">{{ s.message_placeholder }}</label>
+    <textarea id="ContactForm-body" name="contact[body]" placeholder="{{ s.message_placeholder }}" required>{{ form.body }}</textarea>
+    <button type="submit">{{ s.button }}</button>
+  {%- endform -%}
+</div>
+</div>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "textarea", "id": "title", "label": "Title", "default": "Make your next\npartnership mean more." },
+    { "type": "text", "id": "name_placeholder", "label": "Name placeholder", "default": "Name" },
+    { "type": "text", "id": "contact_placeholder", "label": "Email placeholder", "default": "Email/Phone number", "info": "Shopify needs an email address to send the enquiry; phone numbers can be typed into the message." },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Message" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Send Message" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for contacting us. We'll get back to you as soon as possible." }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+{
+  "name": "Header group",
+  "type": "header",
+  "sections": {
+    "rg-header": { "type": "rg-header", "settings": { "menu": "main-menu", "shop_menu": "main-menu" } }
+  },
+  "order": ["rg-header"]
+}

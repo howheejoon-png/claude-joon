@@ -1,0 +1,57 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign has_featured = false
+  for a in blog.articles
+    if a.tags contains 'featured'
+      assign has_featured = true
+      break
+    endif
+  endfor
+-%}
+<div class="rg">
+<section class="f-hero" aria-label="Featured news" data-carousel data-start="{{ s.start }}"{% if s.autoplay > 0 %} data-autoplay="{{ s.autoplay | times: 1000 }}"{% endif %}>
+  <div class="track">
+    {%- assign shown = 0 -%}
+    {%- for article in blog.articles -%}
+      {%- if has_featured -%}{%- unless article.tags contains 'featured' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+      {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <article class="f-slide">
+        {%- if article.image != blank -%}{{ article.image | image_url: width: 2000 | image_tag: alt: '', width: 1440, height: 810, loading: 'eager' }}{%- else -%}<img src="{{ 'feature-hero-1.jpg' | asset_url }}" alt="" width="1440" height="810">{%- endif -%}
+        <div class="f-slide__copy">
+          <h2 class="f-slide__title"><a href="{{ article.metafields.custom.source_url.value | default: article.url }}"{% if article.metafields.custom.source_url.value != blank %} target="_blank" rel="noopener"{% endif %}>{{ article.title }}</a></h2>
+          <p class="f-slide__text">{{ article.excerpt_or_content | strip_html | truncatewords: 20 }}</p>
+          <p class="f-slide__meta"><span>{{ article.metafields.custom.source.value | default: article.author }}</span><span>{{ article.published_at | date: '%b %Y' }}</span></p>
+        </div>
+      </article>
+    {%- else -%}
+      {%- comment -%} No posts yet: the slide from the design {%- endcomment -%}
+      <article class="f-slide">
+        <img src="{{ 'feature-hero-1.jpg' | asset_url }}" alt="" width="1440" height="810">
+        <div class="f-slide__copy">
+          <h2 class="f-slide__title"><a href="https://www.straitstimes.com/life/entertainment/singapore-actress-chen-liping-stars-in-music-video-by-malaysian-singer-firdhaus" target="_blank" rel="noopener">Singapore Actress Chen Liping <br>stars in music video by <br>Malaysian singer Firdhaus</a></h2>
+          <p class="f-slide__text">The new music video by Malaysian Mandopop singer <br>Firdhaus includes a face familiar to Singaporean[...]</p>
+          <p class="f-slide__meta"><span>Eddino Abdul Hadi</span><span>Dec 2025</span></p>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+  <div class="controls">
+    <button class="controls__arrow" type="button" aria-label="Previous" data-prev><span data-icon="chevronLeft"></span></button>
+    <div class="controls__dots"></div>
+    <button class="controls__arrow" type="button" aria-label="Next" data-next><span data-icon="chevronRight"></span></button>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "News hero slideshow",
+  "settings": [
+    { "type": "paragraph", "content": "Shows posts tagged 'featured' (or the latest posts if none are tagged). Post metafields custom.source and custom.source_url (original article link) are used when present." },
+    { "type": "range", "id": "limit", "label": "Slides", "min": 1, "max": 8, "step": 1, "default": 5 },
+    { "type": "range", "id": "start", "label": "Slide shown first", "min": 0, "max": 7, "step": 1, "default": 0 },
+    { "type": "range", "id": "autoplay", "label": "Auto-advance (seconds, 0 = off)", "min": 0, "max": 15, "step": 1, "default": 0 }
+  ],
+  "presets": [{ "name": "News hero slideshow" }]
+}
+{% endschema %}

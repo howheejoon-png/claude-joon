@@ -1,0 +1,49 @@
+{%- assign s = section.settings -%}
+{%- assign mobile_pv = s.per_view_mobile | default: 3 -%}
+<div class="rg">
+{%- if s.style == 'band' -%}<section class="sc-logos" aria-label="Clients">{%- endif -%}
+<div class="{% if s.style == 'band' %}logo-strip{% else %}l-logos logo-strip{% endif %}" data-carousel data-per-view="{{ s.per_view | default: 5 }}" data-per-view-mobile="{{ mobile_pv }}"{% if s.speed > 0 %} data-marquee="{{ s.speed }}"{% endif %}>
+  <div class="track logo-strip__track">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <a href="{{ b.link | default: '#' }}" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}
+          {{ b.image | image_url: width: 400 | image_tag: alt: b.alt, width: b.width, height: b.height, style: 'width:' | append: b.width | append: 'px' }}
+        {%- elsif b.fallback != blank -%}
+          <img src="{{ b.fallback | asset_url }}" alt="{{ b.alt | escape }}" width="{{ b.width }}" height="{{ b.height }}">
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+  <div class="controls corp-controls">
+    <button class="controls__arrow" type="button" aria-label="Previous" data-prev><span data-icon="chevronLeft"></span></button>
+    <div class="controls__dots"></div>
+    <button class="controls__arrow" type="button" aria-label="Next" data-next><span data-icon="chevronRight"></span></button>
+  </div>
+</div>
+{%- if s.style == 'band' -%}</section>{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Client logo strip",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{"value":"plain","label":"On white (landing)"},{"value":"band","label":"Grey band (showcase)"}], "default": "plain" },
+    { "type": "range", "id": "per_view", "label": "Logos per view (desktop)", "min": 2, "max": 6, "step": 1, "default": 5 },
+    { "type": "range", "id": "per_view_mobile", "label": "Logos per view (phone)", "min": 1, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "speed", "label": "Scrolling speed (pixels per second, 0 = still)", "min": 0, "max": 120, "step": 4, "default": 28 }
+  ],
+  "blocks": [
+    { "type": "logo", "name": "Logo", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Logo image" },
+      { "type": "text", "id": "fallback", "label": "Bundled fallback file", "info": "Theme asset used when no image is chosen" },
+      { "type": "text", "id": "alt", "label": "Company name" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "number", "id": "width", "label": "Width (px)", "default": 120 },
+      { "type": "number", "id": "height", "label": "Height (px)", "default": 60 },
+      { "type": "number", "id": "left", "label": "Left (px) — no longer used", "default": 0 },
+      { "type": "number", "id": "top", "label": "Top (px) — no longer used", "default": 20 }
+    ] }
+  ],
+  "presets": [{ "name": "Client logo strip", "blocks": [{"type": "logo", "settings": {"fallback": "logo-aic.svg", "alt": "AIC", "width": 100, "height": 60}}, {"type": "logo", "settings": {"fallback": "logo-luxury-coach.svg", "alt": "Luxury Coach", "width": 124, "height": 88}}, {"type": "logo", "settings": {"fallback": "logo-mediacorp.svg", "alt": "Mediacorp", "width": 114, "height": 75}}, {"type": "logo", "settings": {"fallback": "logo-ocbc.svg", "alt": "OCBC", "width": 170, "height": 58}}, {"type": "logo", "settings": {"fallback": "logo-senoko.svg", "alt": "Senoko Energy", "width": 157, "height": 60}}, {"type": "logo", "settings": {"fallback": "logo-victoria-facelift.svg", "alt": "Victoria Facelift", "width": 135, "height": 82}}, {"type": "logo", "settings": {"fallback": "logo-holistic-way.png", "alt": "Holistic Way", "width": 173, "height": 60}}] }]
+}
+{% endschema %}

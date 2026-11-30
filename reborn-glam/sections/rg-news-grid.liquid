@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="f-news" aria-labelledby="news-title-{{ section.id }}">
+  <h2 class="f-news__title" id="news-title-{{ section.id }}">{{ s.title }}</h2>
+  {%- paginate blog.articles by s.per_page -%}
+  <div class="f-news__grid">
+    {%- for article in blog.articles -%}
+      <a class="news-card" href="{{ article.metafields.custom.source_url.value | default: article.url }}"{% if article.metafields.custom.source_url.value != blank %} target="_blank" rel="noopener"{% endif %}>
+        <div class="news-card__media">{%- if article.image != blank -%}{{ article.image | image_url: width: 704 | image_tag: alt: '', width: 352, height: 306 }}{%- else -%}<img src="{{ 'news-1.jpg' | asset_url }}" alt="" width="352" height="306">{%- endif -%}</div>
+        <h3 class="news-card__title">{{ article.title | truncatewords: 16 }}</h3>
+        <p class="news-card__meta"><span>{{ article.metafields.custom.source.value | default: article.author }}</span><span>{{ article.published_at | date: '%Y' }}</span></p>
+      </a>
+    {%- else -%}
+      {%- capture demo_raw -%}news-2.jpg|Married actors Chen Liping and Rayson <br>Tan at 60: ‘Not the end of our careers, <br>but a new beginning’|Benson Ang|2025|https://www.straitstimes.com/life/entertainment/married-actors-chen-liping-and-rayson-tan-at-60-not-the-end-of-our-careers-but-a-new-beginning;;news-10.jpg|ContentAsia Awards 2026: Chen Liping <br>wins Gold for Best Supporting Actress <br>in Emerald Hill – The Little Nyonya Story|ContentAsia|2026|https://www.contentasia.tv/news/2026-winners-are|;;news-1.jpg|Rayson Tan, 61, Lands Pilot Role In <br>Chinese Film Without Having To <br>Audition: "I Had The Aura Of A|Jiamun Koh|28 Jul|https://www.8days.sg/entertainment/local/rayson-tan-61-lands-pilot-role-chinese-film-without-having-audition-i-had-aura-captain-861151|209;;news-4.jpg|Chen Liping Reveals How Her Iconic <br>‘Aiyoyo' Catchphrase Came About|Toh Ziyi|2022|https://www.8days.sg/entertainment/local/chen-liping-aiyoyo-origin-phyllis-quek-662091;;news-5.jpg|51-year-old Chen Liping Plays <br>48-year-old Thomas Ong’s <br>Mother-in-law In New Ch 8 Drama|Jocelyn Lee|2017|https://www.8days.sg/entertainment/asian/51-year-old-chen-liping-plays-48-year-old-thomas-ongs-mother-law-new-ch-8-drama-396986;;news-6.jpg|S'porean actress Chen Liping, 59, <br>leaves Mediacorp after 40 years|Jocelyn Lee|2025|https://mothership.sg/2025/01/chen-liping-leaves-mediacorp/;;news-7.jpg|Chen Liping Has Read Netizens’ DMs <br>About Her Performance On Emerald Hill <br>— “Deeply Touched” By The Praise|Bryan Wong|2025|https://www.8days.sg/entertainment/local/chen-liping-has-read-netizens-dms-about-her-performance-emerald-hill-deeply-touched-praise-shes-gotten-her-con-artist-role-842256;;news-8.jpg|Huayi 2024: TV actor Rayson Tan makes <br>stage debut in Everything For You|Charmaine Lim|2024|https://www.straitstimes.com/life/arts/huayi-2024-tv-actor-rayson-tan-makes-stage-debut-in-everything-for-you;;news-3.jpg|Young Ladies Squeal In Excitement <br>After Seeing Ex-Mediacorp Actor <br>Rayson Tan: "Take Picture With Me!"|Jiamun Koh|2025|https://www.8days.sg/entertainment/local/rayson-tan-young-female-fans-842866{%- endcapture -%}
+      {%- assign demo = demo_raw | split: ';;' -%}
+      {%- for d in demo -%}
+        {%- assign p = d | split: '|' -%}
+        <a class="news-card" href="{{ p[4] | default: '#' }}"{% if p[4] != blank %} target="_blank" rel="noopener"{% endif %}>
+          <div class="news-card__media"><img src="{{ p[0] | asset_url }}" alt="" width="352" height="306"></div>
+          <h3 class="news-card__title">{{ p[1] }}</h3>
+          <p class="news-card__meta"{% if p[5] != blank %} style="grid-template-columns:{{ p[5] }}px 1fr"{% endif %}><span>{{ p[2] }}</span><span>{{ p[3] }}</span></p>
+        </a>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}
+    <nav class="rg-pagination" style="margin-top:60px;color:#fff" aria-label="Pagination">
+      {%- for part in paginate.parts -%}{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<a aria-current="page">{{ part.title }}</a>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}{%- endfor -%}
+    </nav>
+  {%- endif -%}
+  {%- endpaginate -%}
+  <div class="f-news__scrollbar" aria-hidden="true"></div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "News grid (blog posts)",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "News & Updates" },
+    { "type": "range", "id": "per_page", "label": "Posts per page", "min": 3, "max": 12, "step": 1, "default": 12 }
+  ],
+  "presets": [{ "name": "News grid (blog posts)" }]
+}
+{% endschema %}

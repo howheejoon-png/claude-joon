@@ -1,0 +1,30 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="l-showcase{% if s.style == 'services' %} s-showcase{% endif %}" aria-labelledby="showcase-title-{{ section.id }}" style="--focus: {{ s.focus | default: 'center center' }}">
+  <picture>
+    {%- if s.image_mobile != blank -%}<source media="(max-width: 600px)" srcset="{{ s.image_mobile | image_url: width: 900 }}">{%- endif -%}
+    {% render 'rg-image', image: s.image, fallback: 'showcase-banner.jpg', alt: '', width: 1440, height: 833 %}
+  </picture>
+  <div class="l-showcase__copy">
+    <h2 class="l-showcase__title" id="showcase-title-{{ section.id }}">{{ s.title }}</h2>
+    <p class="l-showcase__text">{{ s.text | newline_to_br | replace: '<br />', ' <br />' }}</p>
+    {%- if s.button_label != blank -%}<a class="pill-btn" href="{{ s.button_link }}">{{ s.button_label }} <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M1 9.5h21M14 2l8 7.5L14 17"/></svg></a>{%- endif -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Showcase banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (1440×833)" },
+    { "type": "select", "id": "focus", "label": "Focus (part of the photo to keep when cropped)", "options": [{"value":"center top","label":"Top"},{"value":"center center","label":"Centre"},{"value":"center bottom","label":"Bottom"}], "default": "center center" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo for phones (portrait, e.g. 900×1200)", "info": "Shown instead of the desktop photo on screens narrower than 600px so nothing important is cropped." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Showcase" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Every collaboration shown here begins\nwith shared belief, reflected in the work,\npartnerships, and ideas that follow." },
+    { "type": "select", "id": "style", "label": "Layout", "options": [{"value":"landing","label":"Landing (text only)"},{"value":"services","label":"Services (with button)"}], "default": "landing" },
+    { "type": "text", "id": "button_label", "label": "Button label (services layout)" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Showcase banner" }]
+}
+{% endschema %}

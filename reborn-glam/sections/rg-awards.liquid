@@ -1,0 +1,82 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="t-awards" aria-labelledby="awards-title-{{ section.id }}">
+  <h2 class="corp-title" id="awards-title-{{ section.id }}" style="text-align:center;text-indent:.04em">{{ s.title }}</h2>
+  <p class="t-awards__intro">{{ s.text | newline_to_br | replace: '<br />', ' <br />' }}</p>
+  {%- assign row_open = false -%}
+  {%- assign years_open = false -%}
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- case block.type -%}
+      {%- when 'person' -%}
+        {%- if row_open -%}</div>{%- assign row_open = false -%}{%- endif -%}
+        {%- if years_open -%}</div>{%- assign years_open = false -%}{%- endif -%}
+        <h3 class="t-awards__person" style="margin-top:{{ b.top }}px" {{ block.shopify_attributes }}>{{ b.name }}</h3>
+      {%- when 'row' -%}
+        {%- if row_open -%}</div>{%- endif -%}
+        <div class="award-row" style="margin-top:{{ b.top }}px{% if b.align == 'left' %};justify-content:flex-start;padding-left:135px{% endif %}" {{ block.shopify_attributes }}>
+        {%- assign row_open = true -%}
+      {%- when 'award' -%}
+        <div class="award" {{ block.shopify_attributes }}>
+          <div class="award__logo" style="{% if b.logo_box > 0 %}height:{{ b.logo_box }}px;padding-bottom:0;{% endif %}{% if b.logo_pad > 0 %}padding-bottom:{{ b.logo_pad }}px;{% endif %}">
+            {%- if b.logo != blank -%}{{ b.logo | image_url: width: 500 | image_tag: alt: b.name, width: b.logo_w, height: b.logo_h }}{%- else -%}<img src="{{ b.fallback | asset_url }}" alt="{{ b.name | escape }}" width="{{ b.logo_w }}" height="{{ b.logo_h }}">{%- endif -%}
+          </div>
+          <h4 class="award__name">{{ b.name }}</h4>
+          <ul class="award__list" style="margin-top:19px">
+            {%- assign items = b.items | split: '---' -%}
+            {%- for item in items -%}<li>{{ item | strip | newline_to_br | replace: '<br />', ' <br />' }}</li>{%- endfor -%}
+          </ul>
+        </div>
+      {%- when 'years' -%}
+        {%- if row_open -%}</div>{%- assign row_open = false -%}{%- endif -%}
+        {%- unless years_open -%}<div class="t-years">{%- assign years_open = true -%}{%- endunless -%}
+        <div class="t-years__col{% if b.column == 'right' %} t-years__col--right{% endif %}" {{ block.shopify_attributes }}>
+          {%- assign rows = b.rows | newline_to_br | split: '<br />' -%}
+          {%- for row in rows -%}
+            {%- assign parts = row | split: ' | ' -%}
+            {%- if parts.size > 1 -%}
+              {%- assign txt = parts[1] | replace: '<p>', '<p style="margin-top:21px">' -%}
+              <div class="t-years__row"><span>{{ parts[0] | strip }}</span><span>{{ txt }}</span></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+  {%- if row_open -%}</div>{%- endif -%}
+  {%- if years_open -%}</div>{%- endif -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Awards",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Awards" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Every partnership we've built starts with belief, not applause.\nStill, a few moments have reminded us we're on the right path." }
+  ],
+  "blocks": [
+    { "type": "person", "name": "Person heading", "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Name" },
+      { "type": "number", "id": "top", "label": "Space above (px)", "default": 60 }
+    ] },
+    { "type": "row", "name": "Start a row of awards", "settings": [
+      { "type": "number", "id": "top", "label": "Space above (px)", "default": 80 },
+      { "type": "select", "id": "align", "label": "Alignment", "options": [{"value":"center","label":"Centred (2 awards)"},{"value":"left","label":"Left (1 award)"}], "default": "center" }
+    ] },
+    { "type": "award", "name": "Award", "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (transparent PNG/SVG)" },
+      { "type": "text", "id": "fallback", "label": "Bundled fallback file" },
+      { "type": "number", "id": "logo_w", "label": "Logo width (px)", "default": 246 },
+      { "type": "number", "id": "logo_h", "label": "Logo height (px)", "default": 216 },
+      { "type": "number", "id": "logo_box", "label": "Logo box height override (px)", "default": 0 },
+      { "type": "number", "id": "logo_pad", "label": "Logo bottom padding (px)", "default": 0 },
+      { "type": "text", "id": "name", "label": "Award name", "default": "Award" },
+      { "type": "textarea", "id": "items", "label": "Lines", "info": "One entry per line; separate entries with a line containing ---" }
+    ] },
+    { "type": "years", "name": "Year list column", "settings": [
+      { "type": "select", "id": "column", "label": "Column", "options": [{"value":"left","label":"Left"},{"value":"right","label":"Right"}], "default": "left" },
+      { "type": "textarea", "id": "rows", "label": "Rows", "info": "One per line: YEAR | text. Use <br> for line breaks inside a row." }
+    ] }
+  ],
+  "presets": [{ "name": "Awards", "blocks": [{"type": "person", "settings": {"name": "Rayson Tan", "top": 60}}, {"type": "row", "settings": {"top": 91, "align": "center"}}, {"type": "award", "settings": {"fallback": "award-star-awards.png", "logo_w": 246, "logo_h": 216, "name": "Star Awards", "items": "1997\nTop 10 Most Popular Male Artistes\n---\n2007\nTop 10 Most Memorable Villains\nfor his role in “The Homecoming 同心圆”"}}, {"type": "award", "settings": {"fallback": "award-asian-television-awards.png", "logo_w": 63, "logo_h": 205, "logo_pad": 33, "name": "Asian Television Awards", "items": "2014\nBest Actor in a Supporting Role\nfor his role as Luo Dongfa 罗东发 in\n“Entangled 破茧而出”"}}, {"type": "row", "settings": {"top": 57, "align": "left"}}, {"type": "award", "settings": {"fallback": "award-star-search.png", "logo_w": 260, "logo_h": 190, "logo_box": 224, "logo_pad": 14, "name": "Star Search", "items": "1990\n2nd runner up in Star Search"}}, {"type": "person", "settings": {"name": "Chen Liping", "top": 128}}, {"type": "row", "settings": {"top": 79, "align": "center"}}, {"type": "award", "settings": {"fallback": "award-star-awards.png", "logo_w": 246, "logo_h": 216, "name": "Star Awards", "items": "2003 | 2010 | 2014\nAll Time Favorite\nStar Awards Best Actress Winner\n---\n2026\nBest Supporting Actress\n---\nAll-Time Favorite Artistes"}}, {"type": "award", "settings": {"fallback": "award-content-asia.png", "logo_w": 251, "logo_h": 216, "name": "Content Asia Award", "items": "Gold Winner\nfor Best Supporting Actress"}}, {"type": "years", "settings": {"column": "left", "rows": "1994 | Top 5 Most Popular Female Artistes\n1995 | Top 10 Most Popular Female Artistes\n1996 | Top 10 Most Popular Female Artistes\n1997 | Top 10 Most Popular Female Artistes\n1998 | Top 10 Most Popular Female Artistes\n1999 | Top 10 Most Popular Female Artistes\n2000 | Top 10 Most Popular Female Artistes\n2002 | Top 10 Most Popular Female Artistes\n2003 | Best Actress for her role as <br>Mo Wan Wan 莫婉婉 in <br>“Holland V 荷兰村”\n2004 | Top 10 Most Popular Female Artistes"}}, {"type": "years", "settings": {"column": "right", "rows": "2005 | Top 10 Most Popular Female Artistes\n2006 | All-Time Favourite Artiste <br>A major career recognition awarded <br>after accumulating ten Top 10 <br>popularity awards\n2010 | Best Actress for her role as Ping in <br>“Reunion Dinner”\n2014 | Best Actress for her role as <br>Yao-Zhu Kangli in “The Dream Makers”\n2026 | Best Supporting Actress for her role <br>as Zhu Niang/Ah Zhu in <br>“Emerald Hill – The Little Nyonya Story”<p>Gold — Best Supporting Actress in a <br>TV Programme/Series Made in Asia <br>for her role as <br>Zhu Niang/Ah Zhu in <br>“Emerald Hill – The Little Nyonya Story”</p>"}}] }]
+}
+{% endschema %}

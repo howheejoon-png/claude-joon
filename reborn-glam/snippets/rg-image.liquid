@@ -1,0 +1,19 @@
+{% comment %}
+  Renders an image from an image_picker setting, falling back to a bundled theme asset so the
+  design looks right before the client uploads photos.
+  Accepts: image (image object or blank), fallback (asset filename), alt, width, height, class, sizes, loading
+{% endcomment %}
+{%- liquid
+  assign w = width | default: 1440
+  assign h = height | default: nil
+  assign cls = class | default: ''
+  assign ld = loading | default: 'lazy'
+  assign sz = sizes | default: '(max-width: 1440px) 100vw, 1440px'
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 2000 | image_tag: loading: ld, class: cls, alt: alt, sizes: sz, widths: '400, 700, 1000, 1440, 2000' }}
+{%- elsif fallback != blank -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt | escape }}" class="{{ cls }}" loading="{{ ld }}" width="{{ w }}" height="{{ h | default: w }}">
+{%- else -%}
+  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

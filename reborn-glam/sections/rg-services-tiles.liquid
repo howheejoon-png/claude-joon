@@ -1,0 +1,100 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="l-services" aria-labelledby="services-title-{{ section.id }}">
+  <h2 class="corp-title corp-title--teal l-services__title" id="services-title-{{ section.id }}">{{ s.title }}</h2>
+  <div class="l-services__grid">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <a class="service-tile{% if b.raised %} service-tile--raised{% endif %}" href="{{ b.link | default: s.link }}" {{ block.shopify_attributes }}>
+        {% render 'rg-image', image: b.image, fallback: b.fallback, alt: '', width: 393, height: 627, sizes: '393px' %}
+        <span class="service-tile__label">{{ b.label | newline_to_br | replace: '<br />', ' <br />' }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Services tiles",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Services"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Default link (services page)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (393×627)"
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Bundled fallback file"
+        },
+        {
+          "type": "textarea",
+          "id": "label",
+          "label": "Label",
+          "default": "Service"
+        },
+        {
+          "type": "checkbox",
+          "id": "raised",
+          "label": "Raised (middle tile)",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Services tiles",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "fallback": "service-content-creation.jpg",
+            "label": "Content\nCreation",
+            "raised": false
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback": "service-brand-amplification.jpg",
+            "label": "Brand\nAmplification",
+            "raised": true
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback": "service-live-engagement.jpg",
+            "label": "Live\nEngagement",
+            "raised": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

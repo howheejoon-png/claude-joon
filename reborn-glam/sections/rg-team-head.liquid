@@ -1,0 +1,26 @@
+{%- assign s = section.settings -%}
+{%- comment -%} Blank line in the Intro box = new paragraph; single line break = line break inside a paragraph {%- endcomment -%}
+{%- assign html = s.text | newline_to_br -%}
+{%- assign paras = html | split: '<br />
+<br />
+' -%}
+<div class="rg">
+<section class="t-head">
+  <h1 class="corp-title">{{ s.title }}</h1>
+  <div class="t-head__intro">
+    {%- for para in paras -%}<p>{{ para | replace: '<br />', ' <br />' }}</p>{%- endfor -%}
+    {%- if s.closing != blank -%}<p class="t-head__closing">{{ s.closing }}</p>{%- endif -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Team heading",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Our Team" },
+    { "type": "textarea", "id": "text", "label": "Intro", "info": "Leave a blank line between paragraphs.", "default": "One rose above. The other shone. He dove deep. She soared bright.\n\nIndividually, they flew high.\n\nIt’s an industry that requires passion. But, it’s the shared principles that brought the four together.\n\nTo stay grounded.\n\nThe founding quad is no longer seeking for the pursuit of happiness;\ninstead, they find themselves relishing in their happiness of pursuit.\n\nTo promote happiness. To bring joy.\n\nHere to offer their value and expertise, for you to value what they bring in return." },
+    { "type": "text", "id": "closing", "label": "Closing line (bold)", "default": "This is the rise of Reborn Glam." }
+  ],
+  "presets": [{ "name": "Team heading" }]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+{%- assign s = section.settings -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- assign subtitle = product.metafields.custom.subtitle.value | default: product.type -%}
+{%- assign form_id = 'rg-product-form-' | append: section.id -%}
+<div class="rg">
+<section class="product" aria-labelledby="product-title-{{ section.id }}">
+  <div class="gallery" tabindex="0" aria-label="Product images">
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'image' -%}
+        {{ media | image_url: width: 1400 | image_tag: alt: media.alt | default: product.title, width: 662, sizes: '662px', loading: 'eager' }}
+      {%- else -%}
+        {{ media | media_tag: image_size: '1400x' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info">
+    <h1 class="display product__title" id="product-title-{{ section.id }}">{{ product.title }}</h1>
+    <div class="product__meta">
+      <p>{{ subtitle }}</p>
+      <p class="product__price" id="rg-price-{{ section.id }}">{{ current.price | money }}</p>
+    </div>
+
+    {%- form 'product', product, id: form_id, class: 'rg-product-form', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" value="{{ current.id }}" id="rg-variant-id-{{ section.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="product__row">
+            {%- assign oname = option.name | downcase -%}
+            {%- if oname == 'color' or oname == 'colour' -%}
+              <span class="product__row-left">{{ option.name }}
+                <span class="rg-swatch--option">
+                  {%- for value in option.values -%}
+                    {%- liquid
+                      assign sw = value.swatch
+                      assign selected = false
+                      if option.selected_value == value
+                        assign selected = true
+                      endif
+                    -%}
+                    <span class="rg-swatch" data-selected="{{ selected }}" title="{{ value }}"{% if sw.color %} style="background:{{ sw.color }}"{% endif %}>
+                      <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if selected %} checked{% endif %} data-rg-option>
+                    </span>
+                  {%- endfor -%}
+                </span>
+              </span>
+            {%- else -%}
+              <span class="product__row-left">{{ option.name }}
+                <select name="options[{{ option.name | escape }}]" aria-label="{{ option.name }}" data-rg-option>
+                  {%- for value in option.values -%}<option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value }}</option>{%- endfor -%}
+                </select>
+              </span>
+              {%- if oname == 'size' and s.size_guide != blank -%}<a class="product__row-link" href="{{ s.size_guide.url }}">{{ s.size_guide_label }} <span data-icon="chevronDown"></span></a>{%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <div class="product__actions">
+        <button class="btn-solid btn-solid--grey" type="submit" name="add"{% unless current.available %} disabled{% endunless %} id="rg-add-{{ section.id }}">{% if current.available %}{{ s.add_label }}{% else %}Sold out{% endif %}</button>
+        {%- if s.show_wishlist -%}<button class="wish-btn" type="button" aria-label="Add to wishlist" aria-pressed="false" data-wish="{{ product.handle }}"><span data-icon="heart"></span></button>{%- endif -%}
+      </div>
+      {%- if s.show_buy_now -%}
+        <div class="product__buy-now">{{ form | payment_button }}</div>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if s.delivery_text != blank -%}<p class="product__delivery">{{ s.delivery_text }}</p>{%- endif -%}
+
+    <details class="product__collapsible"{% if s.open %} open{% endif %}>
+      <summary>{{ s.description_label }} <span data-icon="chevronDown"></span></summary>
+      <div class="product__description">{{ product.description }}</div>
+    </details>
+  </div>
+</section>
+</div>
+
+<script type="application/json" id="rg-variants-{{ section.id }}">{{ product.variants | json }}</script>
+<script>
+  (function () {
+    const sid = '{{ section.id }}';
+    const variants = JSON.parse(document.getElementById('rg-variants-' + sid).textContent);
+    const form = document.getElementById('{{ form_id }}');
+    if (!form) return;
+    const money = (cents) => '{{ 0 | money }}'.replace(/0([.,]00)?/, (cents / 100).toLocaleString(undefined, { minimumFractionDigits: {% if shop.money_format contains 'no_decimals' %}0{% else %}2{% endif %}, maximumFractionDigits: 2 }));
+    function selected() {
+      const vals = [];
+      form.querySelectorAll('[data-rg-option]').forEach((el) => {
+        if (el.tagName === 'SELECT') vals.push(el.value);
+        else if (el.checked) vals.push(el.value);
+      });
+      return variants.find((v) => vals.every((val, i) => v.options[i] === val));
+    }
+    form.addEventListener('change', (e) => {
+      if (!e.target.matches('[data-rg-option]')) return;
+      form.querySelectorAll('.rg-swatch').forEach((sw) => sw.dataset.selected = String(sw.querySelector('input').checked));
+      const v = selected();
+      const add = document.getElementById('rg-add-' + sid);
+      if (!v) { add.disabled = true; add.textContent = 'Unavailable'; return; }
+      document.getElementById('rg-variant-id-' + sid).value = v.id;
+      document.getElementById('rg-price-' + sid).textContent = money(v.price);
+      add.disabled = !v.available; add.textContent = v.available ? '{{ s.add_label | escape }}' : 'Sold out';
+      const url = new URL(window.location); url.searchParams.set('variant', v.id); history.replaceState({}, '', url);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product (Reborn Glam)",
+  "settings": [
+    { "type": "paragraph", "content": "Subtitle under the title comes from the product metafield custom.subtitle (falls back to the product type). Description shows in the collapsible panel." },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show the wishlist heart next to Add to cart", "default": false },
+    { "type": "page", "id": "size_guide", "label": "Size guide page" },
+    { "type": "text", "id": "size_guide_label", "label": "Size guide link label", "default": "Size Guide" },
+    { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show BUY NOW (dynamic checkout)", "default": true },
+    { "type": "text", "id": "delivery_text", "label": "Delivery note", "default": "Delivery estimated within 3–5 working days" },
+    { "type": "text", "id": "description_label", "label": "Description heading", "default": "Description & Details" },
+    { "type": "checkbox", "id": "open", "label": "Description open by default", "default": true }
+  ]
+}
+{% endschema %}

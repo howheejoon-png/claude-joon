@@ -1,0 +1,215 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rg-hero-video",
+      "settings": {}
+    },
+    "intro": {
+      "type": "rg-intro",
+      "settings": {}
+    },
+    "logos": {
+      "type": "rg-logo-strip",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-aic.svg",
+            "alt": "AIC",
+            "left": 235,
+            "top": 30,
+            "width": 100,
+            "height": 60
+          }
+        },
+        "b1": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-luxury-coach.svg",
+            "alt": "Luxury Coach",
+            "left": 368,
+            "top": 12,
+            "width": 124,
+            "height": 88
+          }
+        },
+        "b2": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-mediacorp.svg",
+            "alt": "Mediacorp",
+            "left": 526,
+            "top": 25,
+            "width": 114,
+            "height": 75
+          }
+        },
+        "b3": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-ocbc.svg",
+            "alt": "OCBC",
+            "left": 675,
+            "top": 32,
+            "width": 170,
+            "height": 58
+          }
+        },
+        "b4": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-senoko.svg",
+            "alt": "Senoko Energy",
+            "left": 878,
+            "top": 35,
+            "width": 157,
+            "height": 60
+          }
+        },
+        "b5": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-victoria-facelift.svg",
+            "alt": "Victoria Facelift",
+            "left": 1070,
+            "top": 18,
+            "width": 135,
+            "height": 82
+          }
+        },
+        "logo-7": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-holistic-way.png",
+            "alt": "Holistic Way",
+            "left": 1240,
+            "top": 30,
+            "width": 173,
+            "height": 60
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "logo-7"
+      ]
+    },
+    "services": {
+      "type": "rg-services-tiles",
+      "settings": {
+        "link": "shopify://pages/services"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "fallback": "service-content-creation.jpg",
+            "label": "Content\nCreation",
+            "raised": false
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "fallback": "service-brand-amplification.jpg",
+            "label": "Brand\nAmplification",
+            "raised": true
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "fallback": "service-live-engagement.jpg",
+            "label": "Live\nEngagement",
+            "raised": false
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "showcase": {
+      "type": "rg-showcase-banner",
+      "settings": {}
+    },
+    "cases": {
+      "type": "rg-case-tiles",
+      "settings": {
+        "link": "shopify://blogs/showcase"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "fallback": "case-ocbc-senior-care.jpg",
+            "label": "OCBC",
+            "width": 592,
+            "height": 528,
+            "label_left": 28,
+            "label_bottom": 18,
+            "video": "https://www.youtube.com/watch?v=SvgcLX0GgLo\nhttps://www.youtube.com/shorts/-04BdGgzaOc\ncase-ocbc-senior-care-2.mp4#portrait"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "fallback": "case-victoria-facelift.jpg",
+            "label": "Victoria Facelift",
+            "width": 622,
+            "height": 528,
+            "label_left": 20,
+            "label_bottom": 18,
+            "video": "https://www.youtube.com/watch?v=xBWmSvW7qEU"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "fallback": "case-senoko-energy.jpg",
+            "label": "Senoko Energy",
+            "width": 532,
+            "height": 572,
+            "label_left": 37,
+            "label_bottom": 19,
+            "video": "https://youtube.com/shorts/tT4u-QawoIo"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "fallback": "case-luxury-coach-tours.jpg",
+            "label": "Luxury Coach Tours",
+            "width": 682,
+            "height": 572,
+            "label_left": 33,
+            "label_bottom": 19,
+            "video": "https://youtube.com/shorts/OF1t1sX1Gi4\nhttps://youtube.com/shorts/YxyQsaTMTGs\nhttps://www.youtube.com/watch?v=oRT3KskBLxA\ngal-luxury-coach-kukup.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "logos",
+    "services",
+    "showcase",
+    "cases"
+  ]
+}

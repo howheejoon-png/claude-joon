@@ -1,0 +1,78 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="sc-list" aria-label="Case studies" data-per-page="{{ s.per_page }}">
+  {%- paginate blog.articles by s.per_page -%}
+    {%- for article in blog.articles -%}
+      {%- assign split = article.metafields.custom.second_image.value -%}
+      {%- assign video = article.metafields.custom.video_url.value | strip -%}
+      {%- assign has_motion = false -%}
+      {%- if video contains 'youtu' or video contains 'vimeo' or video contains '.mp4' or video contains '.webm' or video contains '.mov' or video contains '.m4v' -%}{%- assign has_motion = true -%}{%- endif -%}
+      <article class="case-study">
+        {%- if video != blank -%}<button type="button" class="case-study__play" data-video="{{ video }}" aria-label="{% if has_motion %}Play video{% else %}View photos{% endif %}: {{ article.title | escape }}">{%- endif -%}
+        <div class="case-study__media{% if split != blank %} case-study__media--split{% endif %}">
+          {%- if article.image != blank -%}
+            {{ article.image | image_url: width: 1400 | image_tag: alt: article.title, width: 1204, height: 554, sizes: '1204px' }}
+          {%- else -%}
+            <img src="{{ 'case-ocbc-senior-care-wide.jpg' | asset_url }}" alt="" width="1204" height="554">
+          {%- endif -%}
+          {%- if split != blank -%}{{ split | image_url: width: 700 | image_tag: alt: '', width: 600, height: 554 }}{%- endif -%}
+          {%- if video != blank -%}{% render 'rg-play-badge', has_motion: has_motion %}{%- endif -%}
+        </div>
+        {%- if video != blank -%}</button>{%- endif -%}
+        <div class="case-study__body"{% if split != blank %} style="padding-top:35px"{% endif %}>
+          <h2 class="case-study__title">{{ article.title }}</h2>
+          <p class="case-study__text">{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</p>
+          {%- if video != blank -%}<button type="button" class="pill-btn case-study__more" data-video="{{ video }}">{{ s.button_label }} <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M1 9.5h21M14 2l8 7.5L14 17"/></svg></button>{%- else -%}<a class="pill-btn case-study__more" href="{{ article.url }}">{{ s.button_label }} <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M1 9.5h21M14 2l8 7.5L14 17"/></svg></a>{%- endif -%}
+        </div>
+      </article>
+    {%- else -%}
+      {%- comment -%} No posts yet: show the three campaigns from the design as placeholders {%- endcomment -%}
+      {%- assign demo = 'case-ocbc-senior-care-wide.jpg|OCBC|An engaging campaign featuring Chen Liping and Rayson Tan in a special fireside chat at the OCBC Senior Care community event with 1,000 seniors in attendance.|https://www.youtube.com/watch?v=SvgcLX0GgLo https://www.youtube.com/shorts/-04BdGgzaOc case-ocbc-senior-care-2.mp4#portrait;;case-victoria-facelift-wide.jpg|Victoria Power-Lift Treatment|A beauty campaign featuring veteran actress Chen Liping, highlighting graceful ageing and skin rejuvenation with the Victoria Power-Lift Treatment.|https://www.youtube.com/watch?v=xBWmSvW7qEU;;case-senoko-energy-left.jpg|Senoko Energy|Lunar New Year campaign featuring Rayson Tan, showcasing Senoko Energy’s festive promotions with their beloved mascots.|https://youtube.com/shorts/tT4u-QawoIo;;case-luxury-coach-tours-wide.jpg|Luxury Coach Tours|A tour campaign featuring Chen Liping and Rayson Tan, bringing Luxury Coach Tours’ journeys to life for fans and travellers alike.|https://youtube.com/shorts/OF1t1sX1Gi4 https://youtube.com/shorts/YxyQsaTMTGs https://www.youtube.com/watch?v=oRT3KskBLxA gal-luxury-coach-kukup.jpg;;case-aic-2025-wide.jpg|AIC 2025|A 2025 campaign with the Agency for Integrated Care, bringing Rayson Tan and Chen Liping to the community.|https://www.youtube.com/watch?v=itmi1h5YgyQ;;case-cny-charity-lunch-wide.jpg|CNY Charity Lunch|Chen Liping and Rayson Tan at a Chinese New Year charity lunch, sharing festive cheer with seniors.|case-cny-charity-lunch-2.mp4#portrait' | split: ';;' -%}
+      {%- for d in demo -%}
+        {%- assign p = d | split: '|' -%}
+        <article class="case-study">
+          {%- comment -%} 4th field: links and/or bundled files (MP4 or photo) separated by spaces; a bundled name may carry #portrait {%- endcomment -%}
+          {%- assign tokens = p[3] | default: '' | strip | split: ' ' -%}
+          {%- capture video -%}{%- for tok in tokens -%}{%- assign t = tok | strip -%}{%- if t == blank -%}{%- continue -%}{%- endif -%}{%- if t contains '://' -%}{{ t }}{%- else -%}{%- assign tp = t | split: '#' -%}{{ tp[0] | asset_url }}{%- if tp.size > 1 -%}#{{ tp[1] }}{%- endif -%}{%- endif -%}{{ ' ' }}{%- endfor -%}{%- endcapture -%}
+          {%- assign video = video | strip -%}
+          {%- assign has_motion = false -%}
+          {%- if video contains 'youtu' or video contains 'vimeo' or video contains '.mp4' or video contains '.webm' or video contains '.mov' or video contains '.m4v' -%}{%- assign has_motion = true -%}{%- endif -%}
+          {%- if video != blank -%}<button type="button" class="case-study__play" data-video="{{ video }}" aria-label="{% if has_motion %}Play video{% else %}View photos{% endif %}: {{ p[1] | escape }}">{%- endif -%}
+          <div class="case-study__media{% if forloop.index == 3 %} case-study__media--split{% endif %}"><img src="{{ p[0] | asset_url }}" alt="" width="1204" height="554">{% if forloop.index == 3 %}<img src="{{ 'case-senoko-energy-right.jpg' | asset_url }}" alt="" width="600" height="554">{% endif %}{%- if video != blank -%}{% render 'rg-play-badge', has_motion: has_motion %}{%- endif -%}</div>
+          {%- if video != blank -%}</button>{%- endif -%}
+          <div class="case-study__body"{% if forloop.index == 3 %} style="padding-top:35px"{% endif %}>
+            <h2 class="case-study__title">{{ p[1] }}</h2>
+            <p class="case-study__text">{{ p[2] }}</p>
+            {%- if video != blank -%}<button type="button" class="pill-btn case-study__more" data-video="{{ video }}">{{ s.button_label }} <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M1 9.5h21M14 2l8 7.5L14 17"/></svg></button>{%- else -%}<a class="pill-btn case-study__more" href="#">{{ s.button_label }} <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M1 9.5h21M14 2l8 7.5L14 17"/></svg></a>{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- if paginate.pages > 1 -%}
+      <nav class="sc-pagination corp-controls controls" aria-label="Pagination">
+        {%- if paginate.previous -%}<a class="controls__arrow" href="{{ paginate.previous.url }}" aria-label="Previous page"><span data-icon="chevronLeft"></span></a>{%- else -%}<span class="controls__arrow is-disabled"><span data-icon="chevronLeft"></span></span>{%- endif -%}
+        <span class="controls__dots">
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}<a class="controls__dot" href="{{ part.url }}" aria-label="Page {{ part.title }}"></a>
+            {%- elsif part.title == paginate.current_page -%}<a class="controls__dot" aria-current="true" aria-label="Page {{ part.title }}"></a>{%- endif -%}
+          {%- endfor -%}
+        </span>
+        {%- if paginate.next -%}<a class="controls__arrow" href="{{ paginate.next.url }}" aria-label="Next page"><span data-icon="chevronRight"></span></a>{%- else -%}<span class="controls__arrow is-disabled"><span data-icon="chevronRight"></span></span>{%- endif -%}
+      </nav>
+    {%- else -%}
+      <nav class="sc-pagination corp-controls controls" aria-label="Pagination"></nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Case studies (blog posts)",
+  "settings": [
+    { "type": "paragraph", "content": "Lists the posts of this blog. Each post: featured image = campaign photo, excerpt = blurb. Optional metafields: custom.second_image splits the photo in two; custom.video_url (YouTube, Vimeo, uploaded MP4 or photo links; several links separated by spaces become a slideshow with arrows) plays in a pop-up when the photo or View more is clicked." },
+    { "type": "range", "id": "per_page", "label": "Posts per page", "min": 3, "max": 12, "step": 1, "default": 3 },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View more" }
+  ],
+  "presets": [{ "name": "Case studies (blog posts)" }]
+}
+{% endschema %}

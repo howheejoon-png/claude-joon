@@ -1,0 +1,67 @@
+{%- assign s = section.settings -%}
+{%- assign shop_link = s.shop_link | default: routes.all_products_collection_url -%}
+<div class="rg">
+<div class="container wishlist-page" data-wishlist data-money="{{ shop.money_format | escape }}">
+  <h1 class="section-title wishlist-page__title">{{ s.title }}</h1>
+  {%- if s.text != blank -%}<p class="wishlist-page__intro">{{ s.text }}</p>{%- endif -%}
+  <div class="product-grid collection-grid" data-wishlist-grid aria-live="polite"></div>
+  <p class="search-empty" data-wishlist-empty hidden>{{ s.empty }} <a href="{{ shop_link }}">{{ s.empty_link }}</a></p>
+</div>
+</div>
+<script>
+  (function () {
+    // The hearts on product pages save product handles in this browser (localStorage key rg-wishlist).
+    // This page looks each one up through Shopify's product JSON and shows them as cards.
+    var root = document.querySelector('[data-wishlist]'); if (!root) return;
+    var grid = root.querySelector('[data-wishlist-grid]'), empty = root.querySelector('[data-wishlist-empty]');
+    var fmt = root.dataset.money || '$';
+    var removeLabel = {{ s.remove_label | json }};
+    function read() { try { return JSON.parse(localStorage.getItem('rg-wishlist') || '[]'); } catch (e) { return []; } }
+    function write(l) { try { localStorage.setItem('rg-wishlist', JSON.stringify(l)); } catch (e) { /* private mode */ } }
+    function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function money(cents) {
+      var dec = /no_decimals/.test(fmt) ? 0 : 2;
+      var str = (cents / 100).toLocaleString('en-SG', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      return (/\{\{/.test(fmt) ? fmt.replace(/\{\{\s*amount[a-z_]*\s*\}\}/, str) : fmt + str).replace(/<[^>]+>/g, '');
+    }
+    function render() {
+      var handles = read(); grid.innerHTML = ''; empty.hidden = handles.length > 0;
+      if (!handles.length) return;
+      Promise.all(handles.map(function (h) {
+        return fetch('/products/' + encodeURIComponent(h) + '.js').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      })).then(function (products) {
+        var alive = [];
+        products.forEach(function (p, i) {
+          if (!p) return; alive.push(handles[i]);
+          var img = p.featured_image ? p.featured_image + (p.featured_image.indexOf('?') >= 0 ? '&' : '?') + 'width=900' : '';
+          var art = document.createElement('article'); art.className = 'product-card product-card--lg wishlist-card';
+          art.innerHTML = '<a href="/products/' + encodeURIComponent(p.handle) + '"><div class="product-card__media">' +
+            (img ? '<img src="' + esc(img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '') +
+            '</div><h3 class="product-card__name">' + esc(p.title) + '</h3><p class="product-card__desc">' + esc(p.type || p.vendor || '') + '</p><p class="product-card__price">' + esc(money(p.price)) + '</p></a>' +
+            '<button type="button" class="wishlist-card__remove">' + esc(removeLabel) + '</button>';
+          art.querySelector('.wishlist-card__remove').addEventListener('click', function () {
+            write(read().filter(function (x) { return x !== p.handle; })); render();
+          });
+          grid.appendChild(art);
+        });
+        if (alive.length !== handles.length) write(alive);
+        empty.hidden = alive.length > 0;
+      });
+    }
+    render();
+  })();
+</script>
+{% schema %}
+{
+  "name": "Wishlist (Reborn Glam)",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the products a visitor hearted on product pages. The list is kept in the visitor's browser, so it is private to them and to that device." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Wishlist" },
+    { "type": "text", "id": "text", "label": "Intro", "default": "Pieces you have saved while browsing. They stay here on this device until you remove them." },
+    { "type": "text", "id": "remove_label", "label": "Remove button label", "default": "Remove" },
+    { "type": "text", "id": "empty", "label": "Empty text", "default": "Your wishlist is empty. Tap the heart on any product to save it, or" },
+    { "type": "text", "id": "empty_link", "label": "Empty link label", "default": "browse the shop." },
+    { "type": "url", "id": "shop_link", "label": "Empty link (defaults to all products)" }
+  ]
+}
+{% endschema %}

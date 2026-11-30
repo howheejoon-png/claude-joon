@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "form": {
+      "type": "rg-contact",
+      "settings": {}
+    }
+  },
+  "order": [
+    "form"
+  ]
+}

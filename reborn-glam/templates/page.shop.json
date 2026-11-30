@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rg-shop-hero",
+      "settings": {
+        "title": "",
+        "link_label": ""
+      }
+    },
+    "watches": {
+      "type": "rg-product-grid",
+      "settings": {
+        "collection": "watches",
+        "title": "Star Wars Collection",
+        "text": "Alexandre Christie × Star Wars limited editions. Each piece is numbered and limited to 2,000 worldwide.",
+        "limit": "24",
+        "button_label": "View all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "watches"
+  ]
+}

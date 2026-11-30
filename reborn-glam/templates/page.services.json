@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "head": {
+      "type": "rg-services-head",
+      "settings": {}
+    },
+    "cards": {
+      "type": "rg-service-cards",
+      "settings": {
+        "link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "b0": {
+          "type": "card",
+          "settings": {
+            "scheme": "burgundy",
+            "side": "right",
+            "fallback": "service-content-creation-wide.jpg",
+            "title": "Content\nCreation",
+            "text": "Polished, on-brand content that\nshows up across all channels.",
+            "link_label": "Get in touch"
+          }
+        },
+        "b1": {
+          "type": "card",
+          "settings": {
+            "scheme": "teal",
+            "side": "left",
+            "fallback": "service-brand-amplification-wide.jpg",
+            "title": "Brand\nAmplification",
+            "text": "Campaigns and content that carry\nyour story further.",
+            "link_label": "Get in touch"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "scheme": "gold",
+            "side": "right",
+            "fallback": "service-live-engagement-wide.jpg",
+            "title": "Live\nEngagement",
+            "text": "Real-time interaction driving\nauthentic audience connection.",
+            "link_label": "Get in touch"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "showcase": {
+      "type": "rg-showcase-banner",
+      "settings": {
+        "style": "services",
+        "button_label": "View more",
+        "button_link": "shopify://blogs/showcase"
+      }
+    }
+  },
+  "order": [
+    "head",
+    "cards",
+    "showcase"
+  ]
+}

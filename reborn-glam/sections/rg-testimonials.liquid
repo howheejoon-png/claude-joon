@@ -1,0 +1,52 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+{%- if s.style == 'reviews' -%}
+  <section class="reviews container" aria-labelledby="rev-{{ section.id }}" data-carousel data-start="{{ s.start }}">
+    <h2 class="section-title" id="rev-{{ section.id }}">{{ s.title | newline_to_br | replace: '<br />', ' <br />' }}</h2>
+    <div class="track reviews__track">
+      {%- for block in section.blocks -%}<blockquote class="review" {{ block.shopify_attributes }}><p>{{ block.settings.quote }}</p><footer class="review__author">{{ block.settings.author }}</footer></blockquote>{%- endfor -%}
+    </div>
+    <div class="controls reviews__controls">
+      <button class="controls__arrow" type="button" aria-label="Previous" data-prev><span data-icon="chevronLeft"></span></button>
+      <div class="controls__dots"></div>
+      <button class="controls__arrow" type="button" aria-label="Next" data-next><span data-icon="chevronRight"></span></button>
+    </div>
+  </section>
+{%- else -%}
+  <section class="sc-clients" aria-labelledby="cl-{{ section.id }}">
+    <h2 class="sc-clients__title" id="cl-{{ section.id }}">{{ s.title | newline_to_br | replace: '<br />', ' <br />' }}</h2>
+    <p class="sc-clients__intro">{{ s.text | newline_to_br | replace: '<br />', ' <br />' }}</p>
+    <div class="sc-testimonials" data-carousel data-start="{{ s.start }}">
+      <div class="track">
+        {%- for block in section.blocks -%}<blockquote class="testimonial" {{ block.shopify_attributes }}><p>“{{ block.settings.quote }}”</p><footer class="testimonial__author">{{ block.settings.author }}</footer></blockquote>{%- endfor -%}
+      </div>
+      <div class="controls">
+        <button class="controls__arrow" type="button" aria-label="Previous" data-prev><span data-icon="chevronLeft"></span></button>
+        <div class="controls__dots"></div>
+        <button class="controls__arrow" type="button" aria-label="Next" data-next><span data-icon="chevronRight"></span></button>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{"value":"clients","label":"What our clients say (showcase)"},{"value":"reviews","label":"Worn & Loved (product)"}], "default": "clients" },
+    { "type": "textarea", "id": "title", "label": "Title", "default": "What our\nclients say" },
+    { "type": "textarea", "id": "text", "label": "Intro (clients style)", "default": "To redefine value in a world of influence — where the most valuable thing a\nbrand can earn is human trust." },
+    { "type": "range", "id": "start", "label": "Slide shown first", "min": 0, "max": 6, "step": 1, "default": 2 }
+  ],
+  "blocks": [
+    { "type": "quote", "name": "Quote", "settings": [
+      { "type": "textarea", "id": "quote", "label": "Quote" },
+      { "type": "text", "id": "author", "label": "Author" }
+    ] }
+  ],
+  "presets": [
+    { "name": "What our clients say", "settings": { "style": "clients" }, "blocks": [{"type": "quote", "settings": {"quote": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio", "author": "Lorem ipsum dolor sit amet"}}, {"type": "quote", "settings": {"quote": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio", "author": "Lorem ipsum dolor sit amet"}}, {"type": "quote", "settings": {"quote": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio", "author": "Lorem ipsum dolor sit amet"}}, {"type": "quote", "settings": {"quote": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio", "author": "Lorem ipsum dolor sit amet"}}, {"type": "quote", "settings": {"quote": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio", "author": "Lorem ipsum dolor sit amet"}}] },
+    { "name": "Worn & Loved (reviews)", "settings": { "style": "reviews", "title": "Worn & Loved", "start": 2 }, "blocks": [{"type": "quote", "settings": {"quote": "Absolutely stunning. The craftsmanship is beautiful and it looks even better in person.", "author": "-   Claria Stephen  -"}}, {"type": "quote", "settings": {"quote": "Absolutely stunning. The craftsmanship is beautiful and it looks even better in person.", "author": "-   Claria Stephen  -"}}, {"type": "quote", "settings": {"quote": "Absolutely stunning. The craftsmanship is beautiful and it looks even better in person.", "author": "-   Claria Stephen  -"}}, {"type": "quote", "settings": {"quote": "Absolutely stunning. The craftsmanship is beautiful and it looks even better in person.", "author": "-   Claria Stephen  -"}}] }
+  ]
+}
+{% endschema %}

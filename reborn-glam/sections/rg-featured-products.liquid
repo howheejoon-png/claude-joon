@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+{%- assign col = s.collection -%}
+<div class="rg">
+<section class="selection" aria-labelledby="sel-{{ section.id }}" data-carousel data-per-view="4">
+  <h2 class="section-title" id="sel-{{ section.id }}">{{ s.title }}</h2>
+  <div class="track selection__track">
+    {%- for product in col.products limit: s.limit -%}
+      {% render 'rg-product-card', card_product: product, size: 'sm' %}
+    {%- else -%}
+      {%- assign demo = "prod-reborn-ring.jpg|Reborn Ring|Ring in white gold with diamonds|$250|0,prod-reborn-necklace.jpg|Reborn Necklace|Necklace in white gold with diamond|$325|1,prod-reborn-earring.jpg|Reborn Earing|Earing in white gold with diamond|$185|0,prod-reborn-bracelet.jpg|Reborn Bracelet|Bracelet in white gold with diamond|$245|0,prod-aqua-necklace.jpg|Aqua Necklace|Necklace in white gold with blue diamonds|$420|0,prod-pendant-necklace.jpg|Pendant Necklace|Necklace in white gold with pendant diamond|$325|0,prod-cross-necklace.jpg|Cross Necklace|Necklace in yellow gold with diamond|$585|0" | split: ',' -%}
+      {%- for d in demo -%}
+        {%- assign p = d | split: '|' -%}
+        <article class="product-card product-card--sm">
+          <a href="#">
+            <div class="product-card__media">{% if p[4] == '1' %}<span class="badge">Must-Have</span>{% endif %}<img src="{{ p[0] | asset_url }}" alt="{{ p[1] }}" width="323" height="349"></div>
+            <h3 class="product-card__name">{{ p[1] }}</h3>
+            <p class="product-card__desc">{{ p[2] }}</p>
+            <p class="product-card__price">{{ p[3] }}</p>
+          </a>
+        </article>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  <div class="controls selection__controls">
+    <button class="controls__arrow" type="button" aria-label="Previous" data-prev><span data-icon="chevronLeft"></span></button>
+    <div class="controls__dots"></div>
+    <button class="controls__arrow" type="button" aria-label="Next" data-next><span data-icon="chevronRight"></span></button>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Featured products slider",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Our Selection" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Products tagged 'must-have' get the badge. Until a collection is chosen, the products from the design are shown as placeholders." },
+    { "type": "range", "id": "limit", "label": "Max products", "min": 4, "max": 16, "step": 1, "default": 8 }
+  ],
+  "presets": [{ "name": "Featured products slider" }]
+}
+{% endschema %}

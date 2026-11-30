@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+{%- if s.style == 'high-jewellery' -%}
+  <section class="high-jewellery cover" aria-labelledby="hj-{{ section.id }}">
+    {% render 'rg-image', image: s.image, fallback: s.fallback, alt: '', width: 1440, height: 811 %}
+    <div class="high-jewellery__copy">
+      <h2 class="display high-jewellery__title" id="hj-{{ section.id }}">{{ s.title }}</h2>
+      {%- if s.button_label != blank -%}<a class="btn-outline high-jewellery__btn" href="{{ s.button_link }}">{{ s.button_label }} <span data-icon="chevronRight"></span></a>{%- endif -%}
+    </div>
+  </section>
+{%- else -%}
+  <div class="t-banner"><picture>
+    {%- if s.image_mobile != blank -%}<source media="(max-width: 600px)" srcset="{{ s.image_mobile | image_url: width: 900 }}">{%- endif -%}
+    {% render 'rg-image', image: s.image, fallback: s.fallback, alt: s.title, width: 1440, height: 811 %}
+  </picture></div>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Full-width photo banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (1440×811)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo for phones (portrait)", "info": "Optional. Shown on screens narrower than 600px." },
+    { "type": "text", "id": "fallback", "label": "Bundled fallback file", "default": "team-banner.jpg" },
+    { "type": "select", "id": "style", "label": "Style", "options": [{"value":"plain","label":"Photo only (team)"},{"value":"high-jewellery","label":"With title + outlined button (shop)"}], "default": "plain" },
+    { "type": "text", "id": "title", "label": "Title", "default": "High Jewellery" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Discover the selection" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Full-width photo banner" }]
+}
+{% endschema %}

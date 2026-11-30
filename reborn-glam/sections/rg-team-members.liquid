@@ -1,0 +1,29 @@
+<div class="rg">
+{%- for block in section.blocks -%}
+  {%- assign b = block.settings -%}
+  {%- assign i = forloop.index0 | modulo: 2 -%}
+  {%- if i == 0 -%}<section class="t-grid" aria-label="Team">{%- endif -%}
+    <article class="member" {{ block.shopify_attributes }}>
+      <div class="member__photo">{% render 'rg-image', image: b.photo, fallback: b.fallback, alt: b.name, width: 581, height: 633, sizes: '581px' %}</div>
+      <h2 class="member__name">{{ b.name }}</h2>
+      <p class="member__role">{{ b.role }}</p>
+      <p class="member__bio">{{ b.bio | newline_to_br | replace: '<br />', ' <br />' }}</p>
+    </article>
+  {%- if i == 1 or forloop.last -%}</section>{%- endif -%}
+{%- endfor -%}
+</div>
+{% schema %}
+{
+  "name": "Team members",
+  "blocks": [
+    { "type": "member", "name": "Member", "settings": [
+      { "type": "image_picker", "id": "photo", "label": "Portrait (581×633)" },
+      { "type": "text", "id": "fallback", "label": "Bundled fallback file" },
+      { "type": "text", "id": "name", "label": "Name", "default": "Name" },
+      { "type": "text", "id": "role", "label": "Role", "default": "Role" },
+      { "type": "textarea", "id": "bio", "label": "Bio" }
+    ] }
+  ],
+  "presets": [{ "name": "Team members", "blocks": [{"type": "member", "settings": {"fallback": "team-rayson-tan.jpg", "name": "Rayson Tan", "role": "Partnership Director", "bio": "From playing famed roles as Singapore war hero Lim Bo Seng\nto a Chinese pilot he landed without an audition, Rayson Tan\nhas never been short of charisma, range, or a captain\u2019s aura."}}, {"type": "member", "settings": {"fallback": "team-chen-liping.jpg", "name": "Chen Liping", "role": "Partnership Director", "bio": "An award-winning household name you\u2019ve known since her\nAiyoyo Days, Chen Liping is one of Singapore\u2019s most familiar\ntelevision faces, with a storied career spanning drama, variety,\nand film."}}, {"type": "member", "settings": {"fallback": "team-moses-lye.jpg", "name": "Moses Lye", "role": "Managing Director", "bio": "A veteran across media, digital, and live entertainment,\nMoses Lye is equally at home in the boardroom and the deep\nblue, where he\u2019s an avid diver and certified dive instructor."}}, {"type": "member", "settings": {"fallback": "team-cindy-ng.jpg", "name": "Cindy Ng", "role": "Strategic Solutions Director", "bio": "With a career in media, marketing, and brand\npartnerships, Cindy Ng has spent her time on the other\nside of the screen, bringing the right brands, platforms,\nand audiences together."}}] }]
+}
+{% endschema %}

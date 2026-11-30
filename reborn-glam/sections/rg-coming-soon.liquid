@@ -1,0 +1,21 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="cs-main">
+  <h1 class="cs-title">{{ s.title }}</h1>
+  {%- if s.text != blank -%}<p class="cs-text">{{ s.text | newline_to_br | replace: '<br />', ' <br />' }}</p>{%- endif -%}
+  {%- if s.button_label != blank -%}<a class="pill-btn cs-btn" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label }} <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M1 9.5h21M14 2l8 7.5L14 17"/></svg></a>{%- endif -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Coming soon",
+  "settings": [
+    { "type": "paragraph", "content": "A holding page. To use it for the Shop: Online Store → Pages → Shop → Theme template → coming-soon. Switch the template back to 'shop' when the store is ready." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Coming soon" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Our jewellery collection is on its way.\nFollow us for the launch." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Back to home" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Coming soon" }]
+}
+{% endschema %}

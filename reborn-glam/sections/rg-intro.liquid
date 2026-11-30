@@ -1,0 +1,21 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="l-intro">
+  {%- if s.logo != blank -%}
+    {{ s.logo | image_url: width: 640 | image_tag: class: 'l-intro__logo', alt: shop.name, width: 320, height: 180 }}
+  {%- else -%}
+    <img class="l-intro__logo" src="{{ 'logo-colour.svg' | asset_url }}" alt="{{ shop.name }}" width="320" height="180">
+  {%- endif -%}
+  <div class="l-intro__copy">{{ s.text }}</div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Intro (logo + text)",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty for the bundled colour logo." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>For decades, Rayson and Liping worked in a world driven by attention. <br>Therein lies a quieter truth: that attention is fleeting, but connection lasts.</p><p>Reborn Glam is the next chapter of that journey, a considered venture <br>shaped by experience, guided by intuition, and anchored in the belief that <br>the strongest brands are the ones people genuinely connect with.</p>" }
+  ],
+  "presets": [{ "name": "Intro (logo + text)" }]
+}
+{% endschema %}

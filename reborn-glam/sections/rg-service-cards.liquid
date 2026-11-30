@@ -1,0 +1,143 @@
+<div class="rg">
+<section class="s-cards" aria-label="Our services">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <article class="s-card s-card--{{ b.scheme }} s-card--photo-{{ b.side }}" {{ block.shopify_attributes }}>
+      <div class="s-card__copy">
+        <h2 class="s-card__title">{{ b.title | newline_to_br | replace: '<br />', ' <br />' }}</h2>
+        <p class="s-card__text">{{ b.text | newline_to_br | replace: '<br />', ' <br />' }}</p>
+      </div>
+      <div class="s-card__photo">{% render 'rg-image', image: b.photo, fallback: b.fallback, alt: '', width: 530, height: 394, sizes: '530px' %}</div>
+      {%- if b.link_label != blank -%}<a class="s-card__link" href="{{ b.link | default: section.settings.link }}">{{ b.link_label }} <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h16M11 1l6 6-6 6"/></svg></a>{%- endif -%}
+    </article>
+  {%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Service cards",
+  "settings": [
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Default link (contact page)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "scheme",
+          "label": "Colour",
+          "options": [
+            {
+              "value": "burgundy",
+              "label": "Burgundy"
+            },
+            {
+              "value": "teal",
+              "label": "Teal"
+            },
+            {
+              "value": "gold",
+              "label": "Gold"
+            }
+          ],
+          "default": "burgundy"
+        },
+        {
+          "type": "select",
+          "id": "side",
+          "label": "Photo side",
+          "options": [
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo (530×394)"
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Bundled fallback file"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Service"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Get in touch"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "scheme": "burgundy",
+            "side": "right",
+            "fallback": "service-content-creation-wide.jpg",
+            "title": "Content\nCreation",
+            "text": "Polished, on-brand content that\nshows up across all channels.",
+            "link_label": "Get in touch"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "scheme": "teal",
+            "side": "left",
+            "fallback": "service-brand-amplification-wide.jpg",
+            "title": "Brand\nAmplification",
+            "text": "Campaigns and content that carry\nyour story further.",
+            "link_label": "Get in touch"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "scheme": "gold",
+            "side": "right",
+            "fallback": "service-live-engagement-wide.jpg",
+            "title": "Live\nEngagement",
+            "text": "Real-time interaction driving\nauthentic audience connection.",
+            "link_label": "Get in touch"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

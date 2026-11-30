@@ -1,0 +1,72 @@
+{%- assign s = section.settings -%}
+{%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+{%- assign shop_link = s.shop_link | default: routes.all_products_collection_url -%}
+<div class="rg">
+<div class="container search-page">
+  <h1 class="section-title search-page__title">{{ s.title }}</h1>
+  <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="hidden" name="type" value="product,article,page">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ s.placeholder | escape }}" aria-label="{{ s.placeholder | escape }}" autocomplete="off">
+    <button class="btn-solid btn-solid--grey" type="submit">{{ s.button }}</button>
+  </form>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by s.per_page -%}
+      <div class="toolbar search-toolbar">
+        <form class="toolbar__sort" method="get" action="{{ routes.search_url }}">
+          <input type="hidden" name="q" value="{{ search.terms | escape }}">
+          <input type="hidden" name="type" value="product,article,page">
+          <label for="rg-search-sort">{{ s.sort_label }}</label>
+          <select id="rg-search-sort" name="sort_by" onchange="this.form.submit()">
+            {%- for option in search.sort_options -%}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
+          </select>
+          <span data-icon="chevronDown"></span>
+        </form>
+        <p class="search-toolbar__count">{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for &ldquo;{{ search.terms | escape }}&rdquo;</p>
+        <span></span>
+      </div>
+
+      {%- if search.results_count == 0 -%}
+        <p class="search-empty">{{ s.empty }} <a href="{{ shop_link }}">{{ s.empty_link }}</a></p>
+      {%- else -%}
+        {%- assign product_count = 0 -%}
+        {%- for item in search.results -%}{%- if item.object_type == 'product' -%}{%- assign product_count = product_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+        {%- if product_count > 0 -%}
+          <div class="product-grid collection-grid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}{% render 'rg-product-card', card_product: item, size: 'lg' %}{%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if product_count < search.results.size -%}
+          <ul class="search-other">
+            {%- for item in search.results -%}
+              {%- if item.object_type != 'product' -%}<li><a href="{{ item.url }}">{{ item.title }}</a><span>{{ item.object_type }}</span></li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          <nav class="rg-pagination" style="margin-top:80px" aria-label="Pagination">
+            {%- for part in paginate.parts -%}{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<a aria-current="page">{{ part.title }}</a>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}{%- endfor -%}
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+</div>
+{% schema %}
+{
+  "name": "Search (Reborn Glam)",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Search" },
+    { "type": "text", "id": "placeholder", "label": "Search box placeholder", "default": "Search products" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Search" },
+    { "type": "text", "id": "sort_label", "label": "Sort label", "default": "Sort by" },
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 6, "max": 24, "step": 6, "default": 12 },
+    { "type": "text", "id": "empty", "label": "No results text", "default": "Nothing matched your search. Try another word, or" },
+    { "type": "text", "id": "empty_link", "label": "No results link label", "default": "browse the shop." },
+    { "type": "url", "id": "shop_link", "label": "No results link (defaults to all products)" }
+  ]
+}
+{% endschema %}

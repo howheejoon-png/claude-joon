@@ -1,0 +1,102 @@
+{%- liquid
+  assign look = 'corp'
+  if template.name == 'product' or template.name == 'collection' or template.name == 'list-collections' or template.name == 'cart' or template.name == 'search' or template.directory == 'customers' or template.suffix == 'shop' or template.name == 'gift_card'
+    assign look = 'shop'
+  endif
+  assign overlay = false
+  if template.name == 'index' or template.suffix == 'shop' or template.suffix == 'news' or template.suffix == 'showcase'
+    assign overlay = true
+  endif
+  assign corp_menu = linklists[section.settings.menu]
+  assign shop_menu = linklists[section.settings.shop_menu]
+  assign wishlist_default = routes.root_url | append: 'pages/wishlist' | replace: '//pages', '/pages'
+  assign wishlist_url = section.settings.wishlist_page.url | default: wishlist_default
+-%}
+
+{%- capture drawer -%}
+  <div class="rg-drawer" aria-hidden="true" data-drawer>
+    <div class="rg-drawer__scrim" data-drawer-close></div>
+    <nav class="rg-drawer__panel" aria-label="Menu">
+      <button class="rg-drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2l18 18M20 2L2 20"/></svg>
+      </button>
+      {%- if look == 'shop' -%}
+        {%- for link in shop_menu.links -%}
+          <a class="rg-drawer__link" href="{{ link.url }}">{{ link.title }}</a>
+          {%- if link.links.size > 0 -%}
+            <div class="rg-drawer__sub">{% for child in link.links %}<a href="{{ child.url }}">{{ child.title }}</a>{% endfor %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        <a class="rg-drawer__link" href="{{ routes.root_url }}">Home</a>
+        {%- for link in corp_menu.links -%}
+          <a class="rg-drawer__link" href="{{ link.url }}">{{ link.title }}</a>
+          {%- if link.links.size > 0 -%}
+            <div class="rg-drawer__sub">{% for child in link.links %}<a href="{{ child.url }}">{{ child.title }}</a>{% endfor %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </nav>
+  </div>
+{%- endcapture -%}
+
+<div class="rg">
+{%- if look == 'shop' -%}
+  <header class="site-header{% if overlay %} site-header--overlay{% endif %}">
+    <div class="header-group header-group--left">
+      <button class="icon-btn" type="button" aria-label="Open menu" data-drawer-open>
+        <svg viewBox="0 0 26 21" width="26" height="21" aria-hidden="true"><path d="M0 .5h26M0 10.5h26M0 20.5h26"/></svg>
+      </button>
+      {%- if section.settings.show_wishlist -%}<a class="icon-btn" href="{{ wishlist_url }}" aria-label="Wishlist"><span data-icon="heart"></span></a>{%- endif -%}
+    </div>
+    <div class="header-group header-group--right">
+      <a class="icon-btn" href="{{ routes.search_url }}" aria-label="Search">
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><circle cx="9.5" cy="9.5" r="8.5"/><path d="M15.8 15.8L21 21"/></svg>
+      </a>
+      <a class="icon-btn" href="{{ routes.account_url }}" aria-label="Account">
+        <svg viewBox="0 0 20 22" width="20" height="22" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M1 21.5c0-5 4-8.5 9-8.5s9 3.5 9 8.5"/></svg>
+      </a>
+      <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="Cart" id="cart-icon-bubble">
+        <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path d="M1 7.5h24l-1.5 18h-21z"/><path d="M8 7.5V6a5 5 0 0 1 10 0v1.5"/></svg>
+        {%- if cart.item_count > 0 -%}<span class="cart-dot" aria-label="{{ cart.item_count }} items in cart"></span>{%- endif -%}
+      </a>
+    </div>
+    {{ drawer }}
+  </header>
+{%- else -%}
+  <header class="corp-header{% if overlay %} corp-header--overlay{% else %} corp-page-header{% endif %}">
+    <a class="corp-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 170 | image_tag: alt: shop.name, width: 85, height: 64 }}
+      {%- else -%}
+        <img src="{{ 'logo-header.svg' | asset_url }}" alt="{{ shop.name }}" width="85" height="64">
+      {%- endif -%}
+    </a>
+    <nav class="corp-nav" aria-label="Main">
+      {%- for link in corp_menu.links -%}
+        <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <button class="icon-btn" type="button" aria-label="Open menu" data-drawer-open>
+      <svg viewBox="0 0 26 21" width="26" height="21" aria-hidden="true"><path d="M0 .5h26M0 10.5h26M0 20.5h26"/></svg>
+    </button>
+    {{ drawer }}
+  </header>
+{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Header (Reborn Glam)",
+  "tag": "header",
+  "class": "rg-header-section",
+  "settings": [
+    { "type": "paragraph", "content": "Corporate pages show the logo + burgundy pill nav; shop pages (products, collections, cart, search, account and the page using the 'shop' template) show the icon header from the shop design." },
+    { "type": "link_list", "id": "menu", "label": "Main menu (corporate pages)", "default": "main-menu" },
+    { "type": "link_list", "id": "shop_menu", "label": "Shop drawer menu", "default": "main-menu" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (corporate header)", "info": "Leave empty to use the bundled RG monogram." },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show the wishlist heart in the shop header", "default": false },
+    { "type": "page", "id": "wishlist_page", "label": "Wishlist page (heart icon link)" }
+  ]
+}
+{% endschema %}

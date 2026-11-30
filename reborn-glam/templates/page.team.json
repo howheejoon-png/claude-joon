@@ -1,0 +1,195 @@
+{
+  "sections": {
+    "head": {
+      "type": "rg-team-head",
+      "settings": {
+        "title": "Our Team",
+        "text": "One rose above. The other shone. He dove deep. She soared bright.\n\nIndividually, they flew high.\n\nIt’s an industry that requires passion. But, it’s the shared principles that brought the four together.\n\nTo stay grounded.\n\nThe founding quad is no longer seeking for the pursuit of happiness;\ninstead, they find themselves relishing in their happiness of pursuit.\n\nTo promote happiness. To bring joy.\n\nHere to offer their value and expertise, for you to value what they bring in return.",
+        "closing": "This is the rise of Reborn Glam."
+      }
+    },
+    "members": {
+      "type": "rg-team-members",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "member",
+          "settings": {
+            "fallback": "team-rayson-tan.jpg",
+            "name": "Rayson Tan",
+            "role": "Partnership Director",
+            "bio": "From playing famed roles as Singapore war hero Lim Bo Seng\nto a Chinese pilot he landed without an audition, Rayson Tan\nhas never been short of charisma, range, or a captain’s aura."
+          }
+        },
+        "b1": {
+          "type": "member",
+          "settings": {
+            "fallback": "team-chen-liping.jpg",
+            "name": "Chen Liping",
+            "role": "Partnership Director",
+            "bio": "An award-winning household name you’ve known since her\nAiyoyo Days, Chen Liping is one of Singapore’s most familiar\ntelevision faces, with a storied career spanning drama, variety,\nand film."
+          }
+        },
+        "b2": {
+          "type": "member",
+          "settings": {
+            "fallback": "team-moses-lye.jpg",
+            "name": "Moses Lye",
+            "role": "Managing Director",
+            "bio": "A veteran across media, digital, and live entertainment,\nMoses Lye is equally at home in the boardroom and the deep\nblue, where he’s an avid diver and certified dive instructor."
+          }
+        },
+        "b3": {
+          "type": "member",
+          "settings": {
+            "fallback": "team-cindy-ng.jpg",
+            "name": "Cindy Ng",
+            "role": "Strategic Solutions Director",
+            "bio": "With a career in media, marketing, and brand\npartnerships, Cindy Ng has spent her time on the other\nside of the screen, bringing the right brands, platforms,\nand audiences together."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "banner": {
+      "type": "rg-image-banner",
+      "settings": {
+        "fallback": "team-banner.jpg",
+        "style": "plain"
+      }
+    },
+    "awards": {
+      "type": "rg-awards",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "person",
+          "settings": {
+            "name": "Rayson Tan",
+            "top": 60
+          }
+        },
+        "b1": {
+          "type": "row",
+          "settings": {
+            "top": 91,
+            "align": "center"
+          }
+        },
+        "b2": {
+          "type": "award",
+          "settings": {
+            "fallback": "award-star-awards.png",
+            "logo_w": 246,
+            "logo_h": 216,
+            "name": "Star Awards",
+            "items": "1997\nTop 10 Most Popular Male Artistes\n---\n2007\nTop 10 Most Memorable Villains\nfor his role in “The Homecoming 同心圆”"
+          }
+        },
+        "b3": {
+          "type": "award",
+          "settings": {
+            "fallback": "award-asian-television-awards.png",
+            "logo_w": 63,
+            "logo_h": 205,
+            "logo_pad": 33,
+            "name": "Asian Television Awards",
+            "items": "2014\nBest Actor in a Supporting Role\nfor his role as Luo Dongfa 罗东发 in\n“Entangled 破茧而出”"
+          }
+        },
+        "b4": {
+          "type": "row",
+          "settings": {
+            "top": 57,
+            "align": "left"
+          }
+        },
+        "b5": {
+          "type": "award",
+          "settings": {
+            "fallback": "award-star-search.png",
+            "logo_w": 260,
+            "logo_h": 190,
+            "logo_box": 224,
+            "name": "Star Search",
+            "items": "1990\n2nd runner up in Star Search",
+            "logo_pad": 14
+          }
+        },
+        "b6": {
+          "type": "person",
+          "settings": {
+            "name": "Chen Liping",
+            "top": 128
+          }
+        },
+        "b7": {
+          "type": "row",
+          "settings": {
+            "top": 79,
+            "align": "center"
+          }
+        },
+        "b8": {
+          "type": "award",
+          "settings": {
+            "fallback": "award-star-awards.png",
+            "logo_w": 246,
+            "logo_h": 216,
+            "name": "Star Awards",
+            "items": "2003 | 2010 | 2014\nAll Time Favorite\nStar Awards Best Actress Winner\n---\n2026\nBest Supporting Actress\n---\nAll-Time Favorite Artistes"
+          }
+        },
+        "b9": {
+          "type": "award",
+          "settings": {
+            "fallback": "award-content-asia.png",
+            "logo_w": 251,
+            "logo_h": 216,
+            "name": "Content Asia Award",
+            "items": "Gold Winner\nfor Best Supporting Actress"
+          }
+        },
+        "b10": {
+          "type": "years",
+          "settings": {
+            "column": "left",
+            "rows": "1994 | Top 5 Most Popular Female Artistes\n1995 | Top 10 Most Popular Female Artistes\n1996 | Top 10 Most Popular Female Artistes\n1997 | Top 10 Most Popular Female Artistes\n1998 | Top 10 Most Popular Female Artistes\n1999 | Top 10 Most Popular Female Artistes\n2000 | Top 10 Most Popular Female Artistes\n2002 | Top 10 Most Popular Female Artistes\n2003 | Best Actress for her role as<br>Mo Wan Wan 莫婉婉 in<br>“Holland V 荷兰村”\n2004 | Top 10 Most Popular Female Artistes"
+          }
+        },
+        "b11": {
+          "type": "years",
+          "settings": {
+            "column": "right",
+            "rows": "2005 | Top 10 Most Popular Female Artistes\n2006 | All-Time Favourite Artiste<br>A major career recognition awarded<br>after accumulating ten Top 10<br>popularity awards\n2010 | Best Actress for her role as Ping in<br>“Reunion Dinner”\n2014 | Best Actress for her role as<br>Yao-Zhu Kangli in “The Dream Makers”\n2026 | Best Supporting Actress for her role<br>as Zhu Niang/Ah Zhu in<br>“Emerald Hill – The Little Nyonya Story”<p>Gold — Best Supporting Actress in a<br>TV Programme/Series Made in Asia<br>for her role as<br>Zhu Niang/Ah Zhu in<br>“Emerald Hill – The Little Nyonya Story”</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ]
+    }
+  },
+  "order": [
+    "head",
+    "members",
+    "banner",
+    "awards"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "rg-footer": { "type": "rg-footer", "settings": { "menu": "main-menu", "shop_menu_a": "footer", "shop_menu_b": "footer" } }
+  },
+  "order": ["rg-footer"]
+}

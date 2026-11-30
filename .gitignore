@@ -1,3 +1,5 @@
 node_modules/
 temporary screenshots/
-reborn-glam/
+reborn-glam/node_modules/
+reborn-glam/*.zip
+reborn-glam/screenshots/

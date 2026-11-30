@@ -1,0 +1,131 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rg-showcase-hero",
+      "settings": {}
+    },
+    "cases": {
+      "type": "rg-case-studies",
+      "settings": {}
+    },
+    "logos": {
+      "type": "rg-logo-strip",
+      "settings": {
+        "style": "band"
+      },
+      "blocks": {
+        "b0": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-aic.svg",
+            "alt": "AIC",
+            "left": 235,
+            "top": 30,
+            "width": 100,
+            "height": 60
+          }
+        },
+        "b1": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-luxury-coach.svg",
+            "alt": "Luxury Coach",
+            "left": 368,
+            "top": 12,
+            "width": 124,
+            "height": 88
+          }
+        },
+        "b2": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-mediacorp.svg",
+            "alt": "Mediacorp",
+            "left": 526,
+            "top": 25,
+            "width": 114,
+            "height": 75
+          }
+        },
+        "b3": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-ocbc.svg",
+            "alt": "OCBC",
+            "left": 675,
+            "top": 32,
+            "width": 170,
+            "height": 58
+          }
+        },
+        "b4": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-senoko.svg",
+            "alt": "Senoko Energy",
+            "left": 878,
+            "top": 35,
+            "width": 157,
+            "height": 60
+          }
+        },
+        "b5": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-victoria-facelift.svg",
+            "alt": "Victoria Facelift",
+            "left": 1070,
+            "top": 18,
+            "width": 135,
+            "height": 82
+          }
+        },
+        "logo-7": {
+          "type": "logo",
+          "settings": {
+            "fallback": "logo-holistic-way.png",
+            "alt": "Holistic Way",
+            "left": 1240,
+            "top": 30,
+            "width": 173,
+            "height": 60
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "logo-7"
+      ]
+    },
+    "clients": {
+      "type": "rg-testimonials",
+      "settings": {
+        "style": "clients",
+        "start": 0
+      },
+      "blocks": {
+        "b0": {
+          "type": "quote",
+          "settings": {
+            "quote": "Rayson Tan brought a genuine warmth and relatability to our social content, connecting particularly well with our more mature audience. His familiar and approachable personality, coupled with his sincere and natural delivery, helped build trust and made our service feel more personal and relevant.",
+            "author": "Heather Ang, Head of Brand & Consumer Sales, Senoko Energy"
+          }
+        }
+      },
+      "block_order": [
+        "b0"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "cases",
+    "logos",
+    "clients"
+  ]
+}

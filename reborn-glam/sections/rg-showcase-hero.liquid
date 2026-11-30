@@ -1,0 +1,20 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<div class="sc-hero" style="--focus: {{ s.focus | default: 'center top' }}">{% render 'rg-image', image: s.image, fallback: 'showcase-hero.jpg', alt: '', width: 1440, height: 630, loading: 'eager' %}</div>
+<section class="sc-head">
+  <h1 class="corp-title">{{ s.title | default: blog.title }}</h1>
+  <p class="sc-head__intro">{{ s.text }}</p>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Showcase hero + heading",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero photo (1440×630)", "info": "Wider or taller photos are cropped to fit; use Focus to choose which part stays visible." },
+    { "type": "select", "id": "focus", "label": "Focus (part of the photo to keep)", "options": [{"value":"center top","label":"Top (faces near the top)"},{"value":"center center","label":"Centre"},{"value":"center bottom","label":"Bottom"}], "default": "center top" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Showcase" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Every collaboration shown here begins with shared belief, reflected in the work, partnerships, and ideas that follow." }
+  ],
+  "presets": [{ "name": "Showcase hero + heading" }]
+}
+{% endschema %}

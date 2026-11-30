@@ -1,0 +1,33 @@
+{%- assign s = section.settings -%}
+{%- assign col = s.collection -%}
+{%- assign max = s.limit | plus: 0 -%}
+<div class="rg">
+<section class="container pgrid" aria-labelledby="pgrid-{{ section.id }}">
+  {%- if s.title != blank -%}<h2 class="section-title pgrid__title" id="pgrid-{{ section.id }}">{{ s.title }}</h2>{%- endif -%}
+  {%- if s.text != blank -%}<p class="pgrid__text">{{ s.text }}</p>{%- endif -%}
+  <div class="product-grid collection-grid pgrid__grid">
+    {%- for product in col.products limit: max -%}
+      {% render 'rg-product-card', card_product: product, size: 'lg' %}
+    {%- else -%}
+      <p class="search-empty" style="grid-column:1/-1">{{ s.empty }}</p>
+    {%- endfor -%}
+  </div>
+  {%- if s.button_label != blank and col != blank and col.products_count > max -%}
+    <p class="pgrid__more"><a class="btn-outline" href="{{ col.url }}">{{ s.button_label }} <span data-icon="chevronRight"></span></a></p>
+  {%- endif -%}
+</section>
+</div>
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "title", "label": "Title", "default": "The Collection" },
+    { "type": "text", "id": "text", "label": "Intro (optional)" },
+    { "type": "select", "id": "limit", "label": "Products shown", "options": [{ "value": "12", "label": "12" }, { "value": "24", "label": "24" }, { "value": "48", "label": "48" }], "default": "12" },
+    { "type": "text", "id": "button_label", "label": "View all label (shown when the collection has more)", "default": "View all" },
+    { "type": "text", "id": "empty", "label": "Text when the collection is empty", "default": "Products are on their way." }
+  ],
+  "presets": [{ "name": "Product grid" }]
+}
+{% endschema %}

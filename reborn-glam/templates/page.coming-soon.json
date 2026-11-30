@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "rg-coming-soon",
+      "settings": {
+        "title": "Coming soon",
+        "text": "Our jewellery collection is on its way.\nFollow us for the launch.",
+        "button_label": "Back to home",
+        "button_link": "/"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

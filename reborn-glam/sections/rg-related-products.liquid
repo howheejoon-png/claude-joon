@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="related container" aria-labelledby="rel-{{ section.id }}">
+  <h2 class="section-title" id="rel-{{ section.id }}">{{ s.title }}</h2>
+  <div class="product-grid related__grid">
+    {%- assign max = s.limit | plus: 0 -%}
+    {%- assign shown = 0 -%}
+    {%- assign source = product.collections.first -%}
+    {%- for p in source.products -%}
+      {%- if p.id != product.id and shown < max -%}
+        {% render 'rg-product-card', card_product: p, size: 'lg' %}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if shown == 0 -%}
+      {%- for p in collections.all.products limit: max -%}{%- if p.id != product.id -%}{% render 'rg-product-card', card_product: p, size: 'lg' %}{%- endif -%}{%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "You may also like",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "You may also like" },
+    { "type": "select", "id": "limit", "label": "Products", "options": [{ "value": "3", "label": "3" }, { "value": "6", "label": "6" }], "default": "3" }
+  ]
+}
+{% endschema %}

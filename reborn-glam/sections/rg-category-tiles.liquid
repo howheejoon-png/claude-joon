@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<div class="rg">
+<section class="categories" aria-label="Shop by category" data-carousel data-per-view="3" data-start="{{ s.start }}">
+  <div class="track categories__track">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- assign col = b.collection -%}
+      <a class="category-tile" href="{{ col.url | default: '#' }}" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}
+          {{ b.image | image_url: width: 940 | image_tag: alt: '', width: 470, height: 538, sizes: '470px' }}
+        {%- elsif col.featured_image != blank -%}
+          {{ col.featured_image | image_url: width: 940 | image_tag: alt: '', width: 470, height: 538, sizes: '470px' }}
+        {%- else -%}
+          <img src="{{ b.fallback | asset_url }}" alt="" width="470" height="538">
+        {%- endif -%}
+        <span class="display category-tile__label">{{ b.label | default: col.title }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+  <div class="controls categories__controls">
+    <button class="controls__arrow" type="button" aria-label="Previous" data-prev><span data-icon="chevronLeft"></span></button>
+    <div class="controls__dots"></div>
+    <button class="controls__arrow" type="button" aria-label="Next" data-next><span data-icon="chevronRight"></span></button>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Category tiles",
+  "settings": [ { "type": "range", "id": "start", "label": "Tile shown first", "min": 0, "max": 6, "step": 1, "default": 1 } ],
+  "blocks": [
+    { "type": "tile", "name": "Tile", "settings": [
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "text", "id": "label", "label": "Label (defaults to collection name)" },
+      { "type": "image_picker", "id": "image", "label": "Photo (470×538)" },
+      { "type": "text", "id": "fallback", "label": "Bundled fallback file" }
+    ] }
+  ],
+  "presets": [{ "name": "Category tiles", "blocks": [{"type": "tile", "settings": {"label": "Earrings", "fallback": "cat-necklaces.jpg"}}, {"type": "tile", "settings": {"label": "Bracelets", "fallback": "cat-bracelets.jpg"}}, {"type": "tile", "settings": {"label": "Rings", "fallback": "cat-rings.jpg"}}, {"type": "tile", "settings": {"label": "Necklaces", "fallback": "cat-necklaces.jpg"}}] }]
+}
+{% endschema %}
