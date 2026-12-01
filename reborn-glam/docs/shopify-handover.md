@@ -14,6 +14,9 @@ Upload zip → Publish. Validate first with `shopify theme check` (0 errors; ~19
   Worn & Loved and newsletter removed from shop/product pages.
 - v36 (30 Nov) no placeholder Colour/Size rows on products; wishlist heart off by default (header
   and product page settings); shop pages use the main-site footer (footer setting).
+- v37 (1 Dec) responsive pass: the shop banner keeps its own proportions at every width (nothing
+  cropped; dark header band under 1100px so the menu icon is off the artwork), new phone crop
+  (`hero-star-wars-mobile.jpg`, 1100×848), Sort by / Filters bar fits 390px, tablet toolbar type.
 
 ## After every zip upload (do not skip)
 1. Edit code → **templates** must list `product.json`, `page.shop.json`, `search.json`,
@@ -41,7 +44,7 @@ Upload zip → Publish. Validate first with `shopify theme check` (0 errors; ~19
 ## Image sizes
 | Slot | Supply (px) |
 |---|---|
-| Shop banner | 2880 × 1632 (phone crop optional, ~900 × 1060) |
+| Shop banner | 2880 × 1632 (phone crop optional, ~1100 × 850) |
 | Product photo | 1200 × 1300 (near-square; square photos get padded) |
 | Collection banner | 2880 × 958 |
 | Showcase / blog photo | 2408 × 1108 |
